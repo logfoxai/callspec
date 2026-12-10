@@ -63,7 +63,8 @@ test('guide site footer is a Starlight override with GitHub, Discord, and MIT', 
     assert.equal(site.includes('discord.gg/'), true);
     assert.equal(site.includes('MIT'), true);
     assert.equal(site.includes('MaintainedByLogfox'), true);
-    assert.equal(maintained.includes('logfox.ai/open-source'), true);
+    assert.equal(maintained.includes('https://logfox.ai'), true);
+    assert.equal(maintained.includes('open-source'), false);
 
 });
 
