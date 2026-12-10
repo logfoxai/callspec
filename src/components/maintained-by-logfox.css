@@ -1,0 +1,37 @@
+.maintained-by-logfox {
+    display: flex;
+    justify-content: center;
+    padding-top: 0.85rem;
+    margin-top: 0.85rem;
+    border-top: 1px solid var(--cs-line, var(--sl-color-hairline));
+}
+
+.maintained-by-logfox a {
+    display: inline-flex;
+    align-items: center;
+    opacity: 0.72;
+    transition: opacity 0.15s ease;
+}
+
+.maintained-by-logfox a:hover {
+    opacity: 1;
+}
+
+.maintained-by-logfox__logo {
+    height: 1.05rem;
+    width: auto;
+}
+
+:global(html[data-theme='light']) .maintained-by-logfox__logo--dark {
+    display: none;
+}
+
+:global(html[data-theme='dark']) .maintained-by-logfox__logo--light {
+    display: none;
+}
+
+html:has(.splash-page) .maintained-by-logfox {
+    border-top: none;
+    padding-top: 0.65rem;
+    margin-top: 0.35rem;
+}

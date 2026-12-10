@@ -1,12 +1,15 @@
+.site-footer-wrap {
+    margin-top: 2.75rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--cs-line, var(--sl-color-hairline));
+}
+
 .site-footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.65rem 1.5rem;
-    margin-top: 2.75rem;
-    padding-top: 1.15rem;
-    border-top: 1px solid var(--cs-line, var(--sl-color-hairline));
 }
 
 .site-footer__icon,
@@ -37,16 +40,16 @@
     color: var(--docs-primary-bg);
 }
 
-.pagination-links + .site-footer {
+.pagination-links + .site-footer-wrap {
     margin-top: 1.75rem;
 }
 
-html:has(.splash-page) .site-footer,
-html:has(.not-found-page) .site-footer {
+html:has(.splash-page) .site-footer-wrap,
+html:has(.not-found-page) .site-footer-wrap {
     margin-top: 3.25rem;
     padding-top: 1.35rem;
 }
 
-html:has(.splash-page) .site-footer {
+html:has(.splash-page) .site-footer-wrap {
     border-top: none;
 }

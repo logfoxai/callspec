@@ -55,12 +55,15 @@ test('guide site footer is a Starlight override with GitHub, Discord, and MIT', 
     const astro = readFileSync(path.join(root, 'astro.config.mjs'), 'utf8');
     const footer = readFileSync(path.join(root, 'src/overrides/Footer.astro'), 'utf8');
     const site = readFileSync(path.join(root, 'src/components/SiteFooter.astro'), 'utf8');
+    const maintained = readFileSync(path.join(root, 'src/components/MaintainedByLogfox.astro'), 'utf8');
 
     assert.equal(astro.includes("Footer: './src/overrides/Footer.astro'"), true);
     assert.equal(footer.includes('SiteFooter'), true);
     assert.equal(site.includes('github.com/logfoxai/callspec'), true);
     assert.equal(site.includes('discord.gg/'), true);
     assert.equal(site.includes('MIT'), true);
+    assert.equal(site.includes('MaintainedByLogfox'), true);
+    assert.equal(maintained.includes('logfox.ai/open-source'), true);
 
 });
 
