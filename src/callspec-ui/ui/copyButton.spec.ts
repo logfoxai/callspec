@@ -3,13 +3,9 @@ import {
     COPY_FEEDBACK_MS,
     copyButtonContent,
     copyButtonMarkup,
-    defaultTitleFromLang,
     ecDataCodeToText,
-    fileKindFromName,
-    isFilePathTitle,
-    kindFromTitle,
     tryCopyText,
-} from './codeBlockTitles';
+} from './copyButton';
 
 test('copyButtonContent idle and copied labels', (assert) => {
     assert.equal(copyButtonContent(false), {label: 'Copy', state: 'idle'});
@@ -63,51 +59,4 @@ test('tryCopyText returns true only when write succeeds', async (assert) => {
         false,
     );
     assert.equal(await tryCopyText('', {writeText: async () => undefined}), false);
-});
-
-test('defaultTitleFromLang maps fence langs to tab labels', (assert) => {
-    assert.equal(defaultTitleFromLang('typescript'), 'typescript');
-    assert.equal(defaultTitleFromLang('tsx'), 'tsx');
-    assert.equal(defaultTitleFromLang('javascript'), 'javascript');
-    assert.equal(defaultTitleFromLang('json'), 'json');
-    assert.equal(defaultTitleFromLang('text'), 'text');
-    assert.equal(defaultTitleFromLang(''), 'code');
-});
-
-test('isFilePathTitle distinguishes filenames from bare lang titles', (assert) => {
-    assert.equal(isFilePathTitle('server/routes.ts'), true);
-    assert.equal(isFilePathTitle('getProductById.ts'), true);
-    assert.equal(isFilePathTitle('typescript'), false);
-    assert.equal(isFilePathTitle('bash'), false);
-    assert.equal(isFilePathTitle('SKILL.md'), true);
-});
-
-test('kindFromTitle maps langs and filenames to chips', (assert) => {
-    assert.equal(kindFromTitle('typescript'), 'TS');
-    assert.equal(kindFromTitle('tsx'), 'TSX');
-    assert.equal(kindFromTitle('server/app.ts'), 'TS');
-    assert.equal(kindFromTitle('text'), null);
-});
-
-test('fileKindFromName maps common extensions', (assert) => {
-    assert.equal(fileKindFromName('getProductById.ts'), 'TS');
-    assert.equal(fileKindFromName('App.tsx'), 'TSX');
-    assert.equal(fileKindFromName('index.js'), 'JS');
-    assert.equal(fileKindFromName('util.mjs'), 'JS');
-    assert.equal(fileKindFromName('package.json'), 'JSON');
-    assert.equal(fileKindFromName('README.md'), 'MD');
-    assert.equal(fileKindFromName('styles.css'), 'CSS');
-    assert.equal(fileKindFromName('main.py'), 'PY');
-    assert.equal(fileKindFromName('main.go'), 'GO');
-});
-
-test('fileKindFromName is case-insensitive and path-aware', (assert) => {
-    assert.equal(fileKindFromName('server/routes/Foo.TS'), 'TS');
-    assert.equal(fileKindFromName('nested/dir/app.tsx'), 'TSX');
-});
-
-test('fileKindFromName returns null for unknown extensions', (assert) => {
-    assert.equal(fileKindFromName('Makefile'), null);
-    assert.equal(fileKindFromName('notes.txt'), null);
-    assert.equal(fileKindFromName(''), null);
 });

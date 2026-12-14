@@ -1,4 +1,4 @@
-import {copyButtonMarkup} from '../../components/codeBlockTitles';
+import {copyButtonMarkup} from './copyButton';
 import type {CallspecUiRoute} from '../types';
 import {jsonEditorHtml} from './jsonEditor';
 

@@ -1,5 +1,5 @@
 ---
-import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
 import '../components/splash.css';
 import SplashHomeHero from '../components/SplashHomeHero.astro';
 import SplashFlow from '../components/SplashFlow.astro';
@@ -25,28 +25,20 @@ const actions = [
 ];
 ---
 
-<StarlightPage
-	frontmatter={{
-		title: 'Callspec — HTTP API server, MCP, SDK, docs, and OpenAPI from one route',
-		description:
-			'Spec-first TypeScript RPC. Define a route once and get an HTTP API server, MCP, SDK, docs, and OpenAPI from the same contract.',
-		template: 'splash',
-		hero: {title: 'Callspec'},
-		head: [{tag: 'title', content: 'Callspec — HTTP API server, MCP, SDK, docs, and OpenAPI from one route'}],
-	}}
+<SplashPage
+	title="Callspec — HTTP API server, MCP, SDK, docs, and OpenAPI from one route"
+	description="Spec-first TypeScript RPC. Define a route once and get an HTTP API server, MCP, SDK, docs, and OpenAPI from the same contract."
 >
-	<div class="splash-page not-content">
-		<SplashHomeHero
-			title="Callspec"
-			headline="Stop duct-taping your API stack."
-			actions={actions}
-		/>
-		<SplashFlow />
-		<SplashDemo />
-		<SplashSdk />
-		<SplashAgents />
-		<SplashUploads />
-		<SplashAuth />
-		<SplashSupport />
-	</div>
-</StarlightPage>
+	<SplashHomeHero
+		title="Callspec"
+		headline="Stop duct-taping your API stack."
+		actions={actions}
+	/>
+	<SplashFlow />
+	<SplashDemo />
+	<SplashSdk />
+	<SplashAgents />
+	<SplashUploads />
+	<SplashAuth />
+	<SplashSupport />
+</SplashPage>

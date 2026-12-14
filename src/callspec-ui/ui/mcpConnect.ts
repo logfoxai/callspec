@@ -1,5 +1,5 @@
 import type {CallspecUiConfig} from '../branding';
-import {copyButtonMarkup, showCopySuccess, tryCopyText} from '../../components/codeBlockTitles';
+import {copyButtonMarkup, showCopySuccess, tryCopyText} from './copyButton';
 import {slugifyName} from '../../metaDefaults';
 import {codeBlock} from './highlight';
 import {mcpIcon} from './icons';

@@ -101,7 +101,10 @@ test('toggleTheme: skips view transition when reduced motion', (assert) => {
 
 test('docs ThemeSelect: theme change uses startViewTransition', (assert) => {
 
-    const themeSelect = readFileSync(path.join(root, 'src/overrides/ThemeSelect.astro'), 'utf8');
+    const themeSelect = readFileSync(
+        path.join(root, 'node_modules/@logfox/oss-docs/src/overrides/ThemeSelect.astro'),
+        'utf8',
+    );
 
     assert.equal(themeSelect.includes('startViewTransition'), true);
     assert.equal(themeSelect.includes('prefers-reduced-motion'), true);

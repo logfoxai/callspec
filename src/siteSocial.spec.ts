@@ -20,10 +20,9 @@ test('homepage share title is Callspec plus what it does', (assert) => {
 
     const index = readFileSync(path.join(root, 'src/pages/index.astro'), 'utf8');
 
-    assert.equal(index.includes("\t\ttitle: 'Home'"), false);
-    assert.equal(index.includes(`\t\ttitle: '${shareTitle}'`), true);
-    assert.equal(index.includes(`{tag: 'title', content: '${shareTitle}'}`), true);
-    assert.equal(index.includes(`description:\n\t\t\t'${shareDescription}'`), true);
+    assert.equal(index.includes("title: 'Home'"), false);
+    assert.equal(index.includes(`title="${shareTitle}"`), true);
+    assert.equal(index.includes(`description="${shareDescription}"`), true);
 
 });
 
@@ -34,14 +33,8 @@ test('docs site publishes a branded Open Graph image', (assert) => {
     assert.equal(existsSync(ogPngPath), true);
     assert.equal(pngSize(readFileSync(ogPngPath)), {width: 1200, height: 630});
 
-    assert.equal(astro.includes("const site = 'https://callspec.logfox.ai'"), true);
-    assert.equal(astro.includes(`property: 'og:image'`), true);
-    assert.equal(astro.includes(`name: 'twitter:image'`), true);
-    assert.equal(astro.includes('${site}/og.png'), true);
-    assert.equal(astro.includes('og:image:width'), true);
-    assert.equal(astro.includes('og:image:height'), true);
-    assert.equal(astro.includes('og:image:alt'), true);
-    assert.equal(astro.includes(shareTitle), true);
+    assert.equal(astro.includes("site: 'https://callspec.logfox.ai'"), true);
+    assert.equal(astro.includes(`ogImageAlt: '${shareTitle}'`), true);
     assert.equal(astro.includes(shareDescription), true);
 
     const ogSvg = readFileSync(path.join(root, 'assets/og.svg'), 'utf8');

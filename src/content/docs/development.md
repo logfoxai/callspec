@@ -2,27 +2,25 @@
 
 This page is for **working in this repo** (library, guide site, explorer UI). To run the live Chirp API as a user of Callspec, see [Try the demo locally](./try-the-demo-locally.md).
 
-**Node:** library consumers need **18+**. This repo &mdash; especially `npm run validate`, `astro:dev`, and `astro:build` &mdash; needs **≥22.12** (Astro 7). CI builds the guide site on Node 24.
+**Node:** library consumers need **18+**. This repo &mdash; especially `npm run validate`, `npm run dev`, and `astro:build` &mdash; needs **≥22.12** (Astro 7). CI builds the guide site on Node 24.
 
 ```bash
 npm install
 npm run validate       # build, lint, knip, typecheck:routes, test + coverage, astro:build
-npm run astro:dev      # guide site + search + HMR — http://127.0.0.1:4321 (or next free port up to 4330)
+npm run dev            # guide site + search + HMR — http://127.0.0.1:4321 (or next free port up to 4330)
 npm run astro:build    # static site → docs-site/ (+ hosted Chirp explorer at /demo/)
-npm run astro:build:pagefind  # rebuild docs-site + search index while astro:dev keeps running
 ```
 
-`astro:dev` wipes compiler caches on start (after the port check). `astro:build` and `npm run validate` do **not** &mdash; they only refuse to run while dev is listening on **4321–4330**, so they never delete `.astro` out from under a live session. Use `npm run astro:build:pagefind` to rebuild search while dev keeps running. Live Chirp (try-it + MCP) is `npm run serve:chirp-demo` &mdash; documented on [Try the demo locally](./try-the-demo-locally.md).
+`npm run dev` wraps `oss-docs dev`: it refuses to start when another docs server is on ports 4321–4330, clears Astro's content cache, then starts. Live Chirp (try-it + MCP) is `npm run serve:chirp-demo` &mdash; documented on [Try the demo locally](./try-the-demo-locally.md).
 
 ## Guide site vs `/demo/`
 
 | Command | What you get |
 |---------|----------------|
-| `npm run astro:dev` | Markdown guides, docs search (Pagefind index from the last build), and the Chirp explorer at `/demo/` (Vite HMR for explorer UI + search-modal CSS) |
+| `npm run dev` | Markdown guides, docs search (Pagefind index from the last build), and the Chirp explorer at `/demo/` (Vite HMR for explorer UI) |
 | `npm run astro:build` | Guide site plus the **hosted** Chirp explorer at `/demo/` (browse-only; banner points at the local live API). Run once before first dev search. |
-| `npm run astro:build:pagefind` | Rebuild `docs-site/` + Pagefind index while `astro:dev` keeps running (no port check). Use after editing doc pages when search results should update. |
 
-The guide site is [Astro](https://astro.build/) with the [Starlight](https://starlight.astro.build/) docs theme. Source: `src/content/docs/`; config: `astro.config.mjs`; output: `docs-site/`. Production: [callspec.logfox.ai](https://callspec.logfox.ai) · explorer: [/demo/](https://callspec.logfox.ai/demo/).
+The guide site is [Astro](https://astro.build/) with [Starlight](https://starlight.astro.build/) via [`@logfox/oss-docs`](https://github.com/logfoxai/oss-docs), shared by every Logfox OSS docs site. Source: `src/content/docs/`; config: `astro.config.mjs`; output: `docs-site/`. Production: [callspec.logfox.ai](https://callspec.logfox.ai) · explorer: [/demo/](https://callspec.logfox.ai/demo/).
 
 ## Writing guide pages
 
@@ -33,7 +31,7 @@ Guide sources in `src/content/docs/` are **plain markdown for GitHub** and the A
 - At build time, the docs loader reads the `# heading` for Starlight metadata; PageTitle renders it in the chrome (the body `# heading` is hidden on the guide site).
 - Splash-only CSS (`src/components/splash.css`) loads on the homepage only &mdash; not on guide pages.
 
-Sidebar order: `astro.config.mjs`. Custom pages are Astro: `src/pages/index.astro` (splash) and `src/pages/404.astro` (`disable404Route` so Starlight does not inject its own). Guide MDX with component imports still works (`docs-ui.mdx`).
+Sidebar order: `astro.config.mjs`. The home page is `src/pages/index.astro` (splash). Guide MDX with component imports still works (`docs-ui.mdx`).
 
 ## Help build the standard
 
