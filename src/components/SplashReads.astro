@@ -1,0 +1,51 @@
+---
+/**
+ * Homepage philosophy — links that frame why Callspec’s shape helps agents and humans.
+ */
+import SplashIcon from './SplashIcon.astro';
+
+const reads = [
+	{
+		href: 'https://neilmadden.blog/2023/11/02/a-controversial-opinion-about-rest-api-design/',
+		label: 'A controversial opinion about REST API design',
+		blurb: 'Stop obsessing over plural nouns and path hierarchies.',
+	},
+	{
+		href: 'https://cloud.google.com/blog/products/application-development/rest-vs-rpc-what-problems-are-you-trying-to-solve-with-your-apis',
+		label: 'REST vs. RPC',
+		blurb: 'Resources vs procedures — pick the style that matches the problem.',
+	},
+	{
+		href: 'https://leehanchung.github.io/blogs/2025/05/17/mcp-is-not-rest-api/',
+		label: 'MCP is not a REST API',
+		blurb: 'Agents need tools and typed failures, not another CRUD surface.',
+	},
+] as const;
+---
+
+<section class="splash-section splash-reads" aria-labelledby="splash-reads-title">
+	<header class="splash-reads__intro">
+		<h2 id="splash-reads-title" class="splash-reads__title">Philosophy</h2>
+		<p class="splash-reads__lede">
+			Same ergonomics for agents and humans: one contract, named methods, typed errors.
+		</p>
+	</header>
+	<ul class="splash-reads__list">
+		{
+			reads.map(({href, label, blurb}) => (
+				<li class="splash-reads__item">
+					<a class="splash-reads__card" href={href} target="_blank" rel="noopener noreferrer">
+						<span class="splash-reads__icon" aria-hidden="true">
+							<SplashIcon name="article" />
+						</span>
+						<span class="splash-reads__link">
+							{label}
+							<span class="splash-reads__arrow" aria-hidden="true">↗</span>
+						</span>
+						<span class="splash-reads__blurb">{blurb}</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</section>

@@ -45,27 +45,13 @@ html:not([data-has-sidebar]):has(.splash-page) {
         --cs-ink: #f4f6fb;
         --cs-muted: #9aa3b5;
         --cs-line: #2a2f3c;
-        --splash-hero-stage-bg: hsl(228 16% 9%);
         --splash-hero-viewport-bg: hsl(228 15% 14%);
-        --splash-demo-bg: var(--splash-hero-stage-bg);
-        --splash-hero-secondary-bg: hsl(228 14% 26%);
-        --splash-demo-secondary-bg: hsl(228 12% 32%);
-        --splash-demo-secondary-hover-bg: hsl(228 10% 44%);
         --splash-primary-hover-bg: hsl(262 58% 72%);
-        --splash-primary-hover-fg: hsl(262 28% 8%);
-        --splash-secondary-hover-bg: hsl(228 12% 34%);
-        --splash-secondary-hover-fg: var(--cs-ink);
         --splash-code-wash:
             radial-gradient(ellipse 85% 70% at 8% 0%, hsl(262 48% 52% / 0.085), transparent 58%),
             radial-gradient(ellipse 75% 65% at 100% 100%, hsl(172 50% 40% / 0.058), transparent 55%),
             hsl(228 16% 10%);
         --splash-code-edge: color-mix(in srgb, hsl(172 40% 55%) 3%, var(--cs-line));
-        color-scheme: dark;
-
-        &,
-        & body {
-            background: #07080c;
-        }
     }
 
     /* Light splash chrome */
@@ -89,69 +75,15 @@ html:not([data-has-sidebar]):has(.splash-page) {
         --cs-ink: #10131a;
         --cs-muted: #5a6170;
         --cs-line: #dde1ea;
-        --splash-hero-stage-bg: hsl(228 16% 92%);
         --splash-hero-viewport-bg: hsl(228 22% 97%);
-        --splash-demo-bg: var(--splash-hero-stage-bg);
-        --splash-hero-secondary-bg: hsl(228 14% 84%);
-        --splash-demo-secondary-bg: #ffffff;
         --splash-primary-hover-bg: hsl(262 52% 58%);
-        --splash-primary-hover-fg: #f8fafc;
-        --splash-secondary-hover-bg: hsl(228 12% 78%);
-        --splash-secondary-hover-fg: var(--cs-ink);
         --splash-code-wash:
             radial-gradient(ellipse 85% 70% at 8% 0%, hsl(262 55% 62% / 0.18), transparent 58%),
             radial-gradient(ellipse 75% 65% at 100% 100%, hsl(172 45% 48% / 0.13), transparent 55%),
             var(--cs-code-bg, #f4f5f8);
         --splash-code-edge: color-mix(in srgb, hsl(172 35% 42%) 6%, var(--cs-line));
-        color-scheme: light;
-
-        &,
-        & body {
-            background: #ffffff;
-        }
     }
 
-    /* Same plane as the page — frosted, no bar chrome. */
-    header.header {
-        background-color: color-mix(in srgb, var(--sl-color-bg) 72%, transparent);
-        border-bottom: none;
-        backdrop-filter: blur(14px) saturate(1.25);
-        -webkit-backdrop-filter: blur(14px) saturate(1.25);
-        box-shadow: none;
-    }
-
-    .content-panel .sl-container {
-        width: min(100%, var(--sl-content-width));
-        max-width: var(--sl-content-width);
-        margin-inline: auto;
-    }
-
-    .page,
-    .content-panel:first-of-type {
-        background: transparent;
-    }
-
-    .content-panel:first-of-type {
-        position: relative;
-        overflow: visible;
-        padding-block: 0;
-        padding-inline: var(--sl-content-pad-x);
-    }
-
-    main {
-        position: relative;
-    }
-
-    .sl-container {
-        position: relative;
-        z-index: 1;
-    }
-
-    .sl-container > .sl-markdown-content {
-        margin-top: 0;
-        padding-top: 0;
-        border-top: none;
-    }
 }
 
 /* ─── Hero ───────────────────────────────────────────────────────────────── */
@@ -194,13 +126,14 @@ html:not([data-has-sidebar]):has(.splash-page) {
     pointer-events: none;
 }
 
-.splash-hero {
+/* Beat oss-docs `.splash-page .splash-hero { padding-block: … 0 }` — features need room above the hairline. */
+.splash-page .splash-hero {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     gap: var(--splash-intro-gap);
-    padding-block: var(--splash-section-pad-y) 0;
+    padding-block: var(--splash-section-pad-y);
     position: relative;
     z-index: 1;
 
@@ -240,17 +173,10 @@ html:not([data-has-sidebar]):has(.splash-page) {
         font-weight: 550;
         letter-spacing: -0.025em;
         line-height: 1.35;
-        text-wrap: nowrap;
-        white-space: nowrap;
+        text-wrap: balance;
         text-align: center;
         color: var(--cs-ink);
         animation: splash-fade-up 0.6s ease 0.1s both;
-
-        @media (max-width: 40rem) {
-            white-space: normal;
-            text-wrap: balance;
-            font-size: clamp(1.05rem, 3.8vw, 1.25rem);
-        }
     }
 }
 
@@ -261,171 +187,136 @@ html:not([data-has-sidebar]):has(.splash-page) {
     align-items: center;
     gap: 0.85rem;
     margin: 0.5rem 0 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    @media (max-width: 28rem) {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 18.5rem;
+        margin-inline: auto;
+        gap: 0.65rem;
+    }
 }
 
 .splash-hero .splash-hero__actions {
     animation: splash-fade-up 0.6s ease 0.18s both;
 }
 
-.splash-hero__actions .sl-link-button {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--cs-font-heading);
-    font-size: 1.2rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    height: 3.5rem;
-    min-height: 3.5rem;
-    padding: 0 1.85rem;
+/*
+ * Splash CTAs: size + kill Starlight's 1px/pill border. Hover is oss-docs --btn-scale only
+ * (no local fill/color/icon hover).
+ */
+.splash-page .splash-hero__actions .sl-link-button {
     border: none;
-    border-radius: 0.65rem;
-    line-height: 1;
-    gap: 0.65rem;
-    transition:
-        background-color 0.15s ease,
-        color 0.15s ease,
-        box-shadow 0.15s ease;
-
-    /* Beat Starlight LinkButton desktop padding/type (50rem media). */
-    @media (min-width: 50rem) {
-        font-size: 1.2rem;
-        padding: 0 1.85rem;
-    }
-
-    svg,
-    .splash-hero__cta-icon {
-        flex-shrink: 0;
-        width: 1.55rem;
-        height: 1.55rem;
-        transition: transform 0.15s ease;
-    }
-
-    &.sl-link-button--forward:hover svg {
-        transform: translateX(0.2rem);
-    }
-
-    &.sl-link-button--back:hover svg {
-        transform: translateX(-0.2rem);
-    }
-
-    /* Primary — brand purple, brighter on hover. */
-    &.primary {
-        font-weight: 600;
-        color: var(--cs-primary-fg);
-        background: var(--cs-primary-bg);
-
-        &:hover {
-            color: var(--splash-primary-hover-fg);
-            background: var(--splash-primary-hover-bg);
-        }
-
-        &:focus-visible {
-            outline: 2px solid var(--cs-primary-bg);
-            outline-offset: 3px;
-        }
-    }
+    border-radius: 0.625rem;
+    font-size: clamp(1.0625rem, 2.3vw, 1.1875rem);
+    min-height: 3.35rem;
+    padding: 0.9rem clamp(2.1rem, 5.5vw, 2.85rem);
+    max-width: 100%;
 
     &.secondary {
-        font-weight: 600;
+        border: none;
+        font-size: clamp(1.0625rem, 2.3vw, 1.1875rem);
+        min-height: 3.35rem;
+        padding: 0.9rem clamp(1.6rem, 4vw, 2.2rem);
+    }
+
+    @media (max-width: 28rem) {
+        width: 100%;
     }
 }
 
 .splash-hero {
     .splash-features {
-        --feature-media: clamp(2.85rem, 4.5vw, 3.35rem);
-        --feature-gap: 0.45rem;
-        --feature-title-lines: 2;
+        --feature-media: clamp(2.65rem, 8vw, 3.35rem);
+        --feature-gap: 0.4rem;
         --feature-title-lh: 1.22;
 
+        /* Match hero / section content width — no extra inset vs CTAs above. */
         width: 100%;
-        max-width: min(100%, 72rem);
-        margin: var(--splash-intro-gap) auto 0;
+        max-width: none;
+        margin: var(--splash-intro-gap) 0 0;
         padding: 0;
         gap: 1rem;
         animation: splash-fade-up 0.65s ease 0.2s both;
 
         .splash-features__list {
-            gap: clamp(1rem, 2.5vw, 1.5rem);
+            /* Phone / tablet: 2×2 of the four product pillars */
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(1.15rem, 3.5vw, 1.75rem) clamp(0.75rem, 2.5vw, 1.25rem);
 
-            @media (min-width: 48rem) {
-                grid-template-columns: repeat(5, minmax(0, 1fr));
+            @media (min-width: 64rem) {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
                 grid-template-rows: var(--feature-media) auto auto;
                 gap: clamp(0.65rem, 1.4vw, 1.15rem);
             }
         }
 
         .splash-features__item {
-            padding: 0 clamp(0.5rem, 1.2vw, 0.85rem);
+            padding: 0;
+            align-items: center;
+            text-align: center;
 
-            @media (min-width: 48rem) {
+            @media (min-width: 64rem) {
                 display: grid;
                 grid-template-rows: subgrid;
                 grid-row: span 3;
                 row-gap: var(--feature-gap);
+                padding: 0 clamp(0.35rem, 1vw, 0.65rem);
             }
         }
 
-        .splash-features__item--wide-only {
-            display: flex;
-
-            @media (min-width: 48rem) {
-                display: grid;
-            }
+        .splash-features__media {
+            width: var(--feature-media);
+            height: var(--feature-media);
+            flex-basis: var(--feature-media);
         }
 
         .splash-features__icon svg {
-            width: clamp(2.5rem, 4.2vw, 3.1rem);
-            height: clamp(2.5rem, 4.2vw, 3.1rem);
+            width: clamp(2.35rem, 7vw, 3.1rem);
+            height: clamp(2.35rem, 7vw, 3.1rem);
         }
 
         .splash-features__title {
-            font-size: clamp(0.92rem, 1.55vw, 1.05rem);
+            font-size: clamp(0.95rem, 3.2vw, 1.05rem);
             font-weight: 600;
             letter-spacing: -0.022em;
-            min-height: calc(1em * var(--feature-title-lh) * var(--feature-title-lines));
+            min-height: 0;
+            width: 100%;
+            align-items: flex-end;
         }
 
         .splash-features__copy {
-            max-width: clamp(12rem, 14vw, 14.5rem);
-            font-size: clamp(0.85rem, 1.25vw, 0.92rem);
+            max-width: none;
+            width: 100%;
+            font-size: clamp(0.82rem, 2.8vw, 0.92rem);
             line-height: 1.42;
         }
     }
 
-    .splash-hero__stage {
-        --splash-hero-browser-max: min(76rem, calc(100vw - 3rem));
+}
 
-        position: relative;
-        width: 100vw;
-        margin: var(--splash-section-pad-y) calc(50% - 50vw) 0;
-        padding: var(--splash-section-pad-y) var(--sl-content-pad-x);
-        box-sizing: border-box;
-        isolation: isolate;
-        animation: splash-fade-up 0.7s ease 0.22s both;
+.splash-problem {
+    --splash-problem-browser-max: min(76rem, 100%);
 
-        &::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            background: var(--splash-hero-stage-bg);
-        }
-    }
+    align-items: center;
+    animation: splash-fade-up 0.7s ease 0.12s both;
 
-    .splash-hero__band {
+    .splash-problem__band {
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: var(--splash-section-inner-gap);
         width: 100%;
-        max-width: var(--splash-hero-browser-max);
+        max-width: var(--splash-problem-browser-max);
         margin-inline: auto;
     }
 
-    .splash-hero__lead,
-    .splash-hero__follow {
+    .splash-problem__lead,
+    .splash-problem__follow {
         margin: 0;
         max-width: 42rem;
         text-align: center;
@@ -442,12 +333,12 @@ html:not([data-has-sidebar]):has(.splash-page) {
         }
     }
 
-    .splash-hero__browser {
+    .splash-problem__browser {
         width: 100%;
         margin: 0;
         border-radius: clamp(0.85rem, 1.6vw, 1.15rem);
-        border: 1px solid var(--splash-hero-browser-border, var(--cs-line));
-        background: var(--splash-hero-browser-shell, var(--cs-surface));
+        border: 1px solid var(--splash-problem-browser-border, var(--cs-line));
+        background: var(--splash-problem-browser-shell, var(--cs-surface));
         box-shadow:
             0 1px 0 hsl(0 0% 100% / 0.04) inset,
             0 28px 64px hsl(228 32% 4% / 0.28),
@@ -455,28 +346,28 @@ html:not([data-has-sidebar]):has(.splash-page) {
         overflow: hidden;
     }
 
-    .splash-hero__chrome {
+    .splash-problem__chrome {
         display: flex;
         align-items: center;
         gap: 0.85rem;
         min-height: 3rem;
         padding: 0.65rem 0.9rem;
-        border-bottom: 1px solid var(--splash-hero-browser-border, var(--cs-line));
-        background: var(--splash-hero-browser-chrome, hsl(228 14% 12%));
+        border-bottom: 1px solid var(--splash-problem-browser-border, var(--cs-line));
+        background: var(--splash-problem-browser-chrome, hsl(228 14% 12%));
     }
 
-    .splash-hero__dots {
-        --splash-hero-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Ccircle cx='5' cy='5' r='4' fill='black'/%3E%3Ccircle cx='20' cy='5' r='4' fill='black'/%3E%3Ccircle cx='35' cy='5' r='4' fill='black'/%3E%3C/svg%3E");
+    .splash-problem__dots {
+        --splash-problem-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Ccircle cx='5' cy='5' r='4' fill='black'/%3E%3Ccircle cx='20' cy='5' r='4' fill='black'/%3E%3Ccircle cx='35' cy='5' r='4' fill='black'/%3E%3C/svg%3E");
         display: block;
         flex: none;
         width: 2.1rem;
         height: 0.55rem;
         background: hsl(228 10% 48%);
-        -webkit-mask: var(--splash-hero-dots) center / contain no-repeat;
-        mask: var(--splash-hero-dots) center / contain no-repeat;
+        -webkit-mask: var(--splash-problem-dots) center / contain no-repeat;
+        mask: var(--splash-problem-dots) center / contain no-repeat;
     }
 
-    .splash-hero__url {
+    .splash-problem__url {
         display: flex;
         align-items: center;
         gap: 0.55rem;
@@ -484,8 +375,8 @@ html:not([data-has-sidebar]):has(.splash-page) {
         flex: 1 1 auto;
         padding: 0.45rem 0.75rem;
         border-radius: 0.45rem;
-        background: var(--splash-hero-url-bg, hsl(228 16% 8%));
-        color: var(--splash-hero-url-fg, hsl(228 12% 72%));
+        background: var(--splash-problem-url-bg, hsl(228 16% 8%));
+        color: var(--splash-problem-url-fg, hsl(228 12% 72%));
         font-family: var(--sl-font-mono);
         font-size: clamp(0.68rem, 1.5vw, 0.82rem);
         line-height: 1.2;
@@ -493,20 +384,20 @@ html:not([data-has-sidebar]):has(.splash-page) {
         white-space: nowrap;
     }
 
-    .splash-hero__method {
+    .splash-problem__method {
         flex: none;
         font-weight: 600;
         letter-spacing: 0.04em;
-        color: var(--splash-hero-method-fg, hsl(142 55% 58%));
+        color: var(--splash-problem-method-fg, hsl(142 55% 58%));
     }
 
-    .splash-hero__path {
+    .splash-problem__path {
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
     }
 
-    .splash-hero__viewport {
+    .splash-problem__viewport {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -522,22 +413,22 @@ html:not([data-has-sidebar]):has(.splash-page) {
     }
 }
 
-html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-hero__stage {
-    --splash-hero-browser-border: hsl(228 14% 84%);
-    --splash-hero-browser-shell: hsl(0 0% 100%);
-    --splash-hero-browser-chrome: hsl(228 16% 94%);
-    --splash-hero-url-bg: hsl(0 0% 100%);
-    --splash-hero-url-fg: hsl(228 14% 34%);
-    --splash-hero-method-fg: hsl(142 45% 32%);
+html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-problem {
+    --splash-problem-browser-border: hsl(228 14% 84%);
+    --splash-problem-browser-shell: hsl(0 0% 100%);
+    --splash-problem-browser-chrome: hsl(228 16% 94%);
+    --splash-problem-url-bg: hsl(0 0% 100%);
+    --splash-problem-url-fg: hsl(228 14% 34%);
+    --splash-problem-method-fg: hsl(142 45% 32%);
 
-    .splash-hero__browser {
+    .splash-problem__browser {
         box-shadow:
             0 1px 0 hsl(0 0% 100% / 0.9) inset,
             0 28px 64px hsl(228 30% 40% / 0.12),
             0 8px 24px hsl(228 30% 40% / 0.08);
     }
 
-    .splash-hero__dots {
+    .splash-problem__dots {
         background: hsl(228 12% 42%);
     }
 }
@@ -547,15 +438,8 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-hero_
     .splash-hero__pitch,
     .splash-hero__actions,
     .splash-features,
-    .splash-hero__stage {
+    .splash-problem {
         animation: none;
-    }
-
-    .splash-hero__actions .sl-link-button--forward:hover svg,
-    .splash-hero__actions .sl-link-button--back:hover svg,
-    .splash-hero__actions .sl-link-button:hover,
-    .splash-hero__actions .sl-link-button:active {
-        transform: none;
     }
 }
 
@@ -571,92 +455,13 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-hero_
     }
 }
 
-html[data-theme='dark'] .splash-hero__actions .sl-link-button.primary {
-    --cs-btn-fill: var(--cs-primary-bg);
-
-    &:hover {
-        --cs-btn-fill: var(--splash-primary-hover-bg);
-    }
-}
-
-html[data-theme='dark'] .splash-hero__actions .sl-link-button.secondary {
-    --cs-btn-fill: var(--splash-hero-secondary-bg);
-    background: var(--splash-hero-secondary-bg);
-    color: var(--cs-ink);
-
-    &:hover {
-        --cs-btn-fill: var(--splash-secondary-hover-bg);
-        background: var(--splash-secondary-hover-bg);
-        color: var(--splash-secondary-hover-fg);
-    }
-}
-
-html[data-theme='dark'] .splash-demo .splash-hero__actions .sl-link-button.secondary:not(.splash-demo__run-local) {
-    --cs-btn-fill: var(--splash-demo-secondary-bg);
-    background: var(--splash-demo-secondary-bg);
-    color: var(--cs-ink);
-
-    &:hover {
-        --cs-btn-fill: var(--splash-demo-secondary-hover-bg);
-        background: var(--splash-demo-secondary-hover-bg);
-        color: var(--splash-secondary-hover-fg);
-    }
-}
-
-html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-hero .splash-hero__actions .sl-link-button.secondary {
-    --cs-btn-light-fill: var(--splash-hero-secondary-bg);
-    background: var(--splash-hero-secondary-bg);
-    color: var(--cs-ink);
-
-    &:hover {
-        --cs-btn-light-fill: var(--splash-secondary-hover-bg);
-        background: var(--splash-secondary-hover-bg);
-        color: var(--splash-secondary-hover-fg);
-    }
-}
-
-html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-demo .splash-hero__actions .sl-link-button.secondary:not(.splash-demo__run-local) {
-    --cs-btn-light-fill: var(--splash-demo-secondary-bg);
-    background: var(--splash-demo-secondary-bg);
-    color: var(--cs-ink);
-
-    &:hover {
-        --cs-btn-light-fill: var(--splash-demo-secondary-hover-bg);
-        background: var(--splash-demo-secondary-hover-bg);
-        color: var(--splash-secondary-hover-fg);
-    }
-}
-
-html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-demo .splash-hero__actions .sl-link-button.splash-demo__run-local {
-    --cs-btn-light-fill: var(--splash-demo-secondary-bg);
-    background: var(--splash-demo-secondary-bg);
-    color: var(--cs-ink);
-
-    &:hover {
-        --cs-btn-light-fill: var(--splash-hero-secondary-bg);
-        background: var(--splash-hero-secondary-bg);
-        color: var(--cs-ink);
-    }
-}
-
-html[data-theme='dark'] .splash-demo .splash-hero__actions .sl-link-button.splash-demo__run-local {
-    --cs-btn-fill: var(--splash-demo-secondary-bg);
-    background: var(--splash-demo-secondary-bg);
-    color: var(--cs-ink);
-
-    &:hover {
-        --cs-btn-fill: var(--splash-demo-secondary-hover-bg);
-        background: var(--splash-demo-secondary-hover-bg);
-        color: var(--splash-secondary-hover-fg);
-    }
-}
-
-html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] :is(.splash-demo, .splash-agents, .splash-auth, .splash-support) {
+html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] :is(.splash-demo, .splash-agents, .splash-pair, .splash-reads, .splash-cta) {
     .splash-demo__lede,
     .splash-sdk__lede,
     .splash-agents__lede,
-    .splash-auth__lede,
-    .splash-support__lede {
+    .splash-pair__lede,
+    .splash-reads__lede,
+    .splash-cta__lede {
         color: color-mix(in srgb, var(--cs-ink) 88%, var(--cs-muted));
     }
 }
@@ -672,6 +477,7 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] :is(.splash-d
 }
 
 .splash-section {
+    position: relative;
     width: 100%;
     max-width: 100%;
     min-width: 0;
@@ -680,31 +486,30 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] :is(.splash-d
     padding-block: var(--splash-section-pad-y);
 }
 
-.splash-band {
-    position: relative;
-    isolation: isolate;
-    background-color: var(--splash-demo-bg);
+/* Same full-bleed hairline as oss-docs `.docs-support` / `.logfox-promo`. */
+.splash-section + .splash-section::before {
+    content: '';
+    position: absolute;
+    inset-inline: -100vmax;
+    top: 0;
+    height: 1px;
+    background: var(--docs-hairline, var(--sl-color-hairline));
+    pointer-events: none;
+}
 
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 50%;
-        width: 100vw;
-        margin-left: -50vw;
-        pointer-events: none;
-        z-index: -1;
-        background-color: var(--splash-demo-bg);
-    }
+/* Discord/support block already draws its own top hairline — sit flush against it. */
+html:has(.splash-page) .site-footer {
+    margin-top: 0;
 }
 
 .splash-how,
 .splash-demo,
 .splash-sdk,
 .splash-agents,
-.splash-auth,
-.splash-support {
+.splash-pair,
+.splash-problem,
+.splash-reads,
+.splash-cta {
     display: flex;
     flex-direction: column;
     gap: var(--splash-section-inner-gap);
@@ -713,8 +518,9 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] :is(.splash-d
 .splash-demo,
 .splash-sdk,
 .splash-agents,
-.splash-auth,
-.splash-support {
+.splash-pair,
+.splash-reads,
+.splash-cta {
     align-items: center;
 }
 
@@ -726,8 +532,9 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] :is(.splash-d
 .splash-demo__title,
 .splash-sdk__title,
 .splash-agents__title,
-.splash-auth__title,
-.splash-support__title {
+.splash-pair__title,
+.splash-reads__title,
+.splash-cta__title {
     margin: 0;
     padding-block: 0;
     font-family: var(--cs-font-heading);
@@ -742,9 +549,13 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] :is(.splash-d
 .splash-how__title,
 .splash-demo__title,
 .splash-agents__title,
-.splash-auth__title,
-.splash-support__title {
+.splash-reads__title,
+.splash-cta__title {
     text-align: center;
+}
+
+.splash-pair__title {
+    font-size: clamp(1.25rem, 2.4vw, 1.55rem);
 }
 
 /* ─── Duct-taped tech stack graphic ──────────────────────────────────────── */
@@ -1189,14 +1000,13 @@ html[data-theme='light'] .splash-flow {
 
 .splash-features {
     --feature-media: clamp(4.5rem, 7vw, 6.75rem);
-    --feature-title-lines: 2;
     --feature-title-lh: 1.25;
     --feature-gap: clamp(0.55rem, 1.1vw, 0.9rem);
 
     position: relative;
     width: 100%;
-    max-width: min(100%, 88rem);
-    margin-inline: auto;
+    max-width: none;
+    margin-inline: 0;
     padding: clamp(0.5rem, 2vw, 1.5rem) 0;
     display: flex;
     flex-direction: column;
@@ -1204,7 +1014,6 @@ html[data-theme='light'] .splash-flow {
 
     @media (min-width: 80rem) {
         --feature-media: clamp(6rem, 7.5vw, 7.5rem);
-        max-width: min(100%, 96rem);
         gap: clamp(2.25rem, 4.5vw, 4rem);
     }
 
@@ -1222,7 +1031,7 @@ html[data-theme='light'] .splash-flow {
         }
 
         @media (min-width: 64rem) {
-            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             grid-template-rows: var(--feature-media) auto auto;
             gap: clamp(0.75rem, 1.75vw, 1.75rem);
         }
@@ -1249,14 +1058,6 @@ html[data-theme='light'] .splash-flow {
             row-gap: var(--feature-gap);
             align-items: center;
             justify-items: center;
-        }
-
-        &.splash-features__item--wide-only {
-            display: none;
-
-            @media (min-width: 64rem) {
-                display: grid;
-            }
         }
     }
 
@@ -1295,11 +1096,11 @@ html[data-theme='light'] .splash-flow {
 
     .splash-features__title {
         display: flex;
-        align-items: center;
+        align-items: flex-end;
         justify-content: center;
         margin: 0;
         width: 100%;
-        min-height: calc(1em * var(--feature-title-lh) * var(--feature-title-lines));
+        min-height: 0;
         font-family: var(--cs-font-heading);
         font-size: clamp(1.15rem, 2vw, 1.5rem);
         font-weight: 600;
@@ -1311,14 +1112,15 @@ html[data-theme='light'] .splash-flow {
 
     .splash-features__copy {
         margin: 0;
-        max-width: clamp(16rem, 17vw, 20rem);
+        max-width: none;
+        width: 100%;
         font-size: clamp(1rem, 1.45vw, 1.125rem);
         line-height: 1.48;
         color: var(--cs-muted);
         text-wrap: pretty;
     }
 
-    .splash-features__copy--rpc a {
+    .splash-features__copy a {
         font-family: var(--cs-font-heading);
         font-weight: 600;
         letter-spacing: -0.015em;
@@ -1361,8 +1163,7 @@ html[data-theme='light'] .splash-agents__icon {
 
 .splash-demo__intro,
 .splash-agents__intro,
-.splash-auth__intro,
-.splash-support__intro {
+.splash-cta__intro {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1375,8 +1176,7 @@ html[data-theme='light'] .splash-agents__icon {
 .splash-demo__lede,
 .splash-sdk__lede,
 .splash-agents__lede,
-.splash-auth__lede,
-.splash-support__lede {
+.splash-pair__lede {
     margin: 0;
     max-width: 36rem;
     font-size: clamp(0.98rem, 2.4vw, 1.05rem);
@@ -1398,13 +1198,9 @@ html[data-theme='light'] .splash-agents__icon {
     max-width: 64rem;
     background: transparent;
 
-    &.demo-screenshot .demo-screenshot__link {
-        border-radius: 0.65rem;
-
-        &:focus-visible {
-            outline: 2px solid var(--cs-cyan);
-            outline-offset: 3px;
-        }
+    &.demo-screenshot .demo-screenshot__link:focus-visible {
+        outline: 2px solid var(--cs-cyan);
+        outline-offset: 3px;
     }
 }
 
@@ -1498,14 +1294,92 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-sdk__
     .tok-cm { color: hsl(228 10% 46%); }
 }
 
+/* ─── Uploads + auth pair ────────────────────────────────────────────────── */
+
+.splash-pair__grid {
+    display: grid;
+    gap: var(--splash-section-inner-gap);
+    width: 100%;
+    max-width: 64rem;
+    min-width: 0;
+    grid-template-columns: 1fr;
+
+    @media (min-width: 52rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+    }
+}
+
+.splash-pair__card {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 2.2vw, 1.35rem);
+    margin: 0;
+    min-width: 0;
+    padding: clamp(1.25rem, 2.8vw, 1.75rem);
+    border-radius: 0.85rem;
+    border: 1px solid var(--cs-line);
+    background: color-mix(in srgb, var(--cs-surface, hsl(228 14% 11%)) 88%, transparent);
+    box-sizing: border-box;
+}
+
+.splash-pair__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--splash-intro-gap);
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+}
+
+.splash-pair__icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2.35rem;
+    height: 2.35rem;
+    color: var(--pair-tone, var(--cs-primary-bg));
+
+    svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    &[data-tone='blue'] { --pair-tone: #60a5fa; }
+    &[data-tone='violet'] { --pair-tone: #c084fc; }
+}
+
+html[data-theme='light'] .splash-pair__icon {
+    &[data-tone='blue'] { --pair-tone: #2563eb; }
+    &[data-tone='violet'] { --pair-tone: #9333ea; }
+}
+
+.splash-pair__lede {
+    max-width: none;
+}
+
+.splash-pair__figure {
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    margin-top: auto;
+}
+
+html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-pair__card {
+    background: hsl(0 0% 100%);
+    border-color: hsl(228 14% 88%);
+    box-shadow: 0 1px 0 hsl(0 0% 100% / 0.8) inset, 0 12px 28px hsl(228 30% 40% / 0.06);
+}
+
 /* ─── Auth providers ─────────────────────────────────────────────────────── */
 
 .splash-auth__works {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0.5rem 0.75rem;
+    margin-top: auto;
 }
 
 .splash-auth__providers {
@@ -1626,5 +1500,137 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-sdk__
     @media (max-width: 29.99rem) {
         grid-area: copy;
         margin-top: 0;
+    }
+}
+
+.splash-reads {
+    width: 100%;
+}
+
+.splash-reads__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    max-width: 40rem;
+    text-align: center;
+}
+
+.splash-reads__lede,
+.splash-cta__lede {
+    margin: 0;
+    max-width: 36rem;
+    font-size: clamp(0.98rem, 2vw, 1.08rem);
+    line-height: 1.5;
+    color: var(--cs-muted);
+    text-wrap: pretty;
+    text-align: center;
+}
+
+.splash-reads__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 64rem;
+    grid-template-columns: 1fr;
+
+    @media (min-width: 40rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: 64rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.splash-reads__item {
+    margin: 0;
+    min-width: 0;
+}
+
+.splash-reads__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    height: 100%;
+    margin: 0;
+    padding: clamp(1rem, 2.2vw, 1.25rem);
+    border-radius: 0.85rem;
+    border: 1px solid var(--cs-line);
+    background: color-mix(in srgb, var(--cs-surface, hsl(228 14% 11%)) 88%, transparent);
+    text-decoration: none;
+    text-align: left;
+    box-sizing: border-box;
+    transition:
+        border-color 0.15s ease,
+        background 0.15s ease;
+
+    &:hover {
+        border-color: color-mix(in srgb, var(--cs-primary-bg) 45%, var(--cs-line));
+        background: color-mix(in srgb, var(--cs-surface, hsl(228 14% 11%)) 72%, transparent);
+
+        .splash-reads__link {
+            color: var(--splash-primary-hover-bg, var(--cs-primary-bg));
+        }
+
+        .splash-reads__arrow {
+            transform: translate(0.1rem, -0.1rem);
+        }
+    }
+}
+
+.splash-reads__icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2.1rem;
+    height: 2.1rem;
+    margin-bottom: 0.15rem;
+    color: var(--cs-primary-bg);
+
+    svg {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+.splash-reads__link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    font-family: var(--cs-font-heading);
+    font-size: clamp(1.02rem, 2vw, 1.12rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--cs-primary-bg);
+}
+
+.splash-reads__arrow {
+    display: inline-block;
+    font-size: 0.85em;
+    opacity: 0.75;
+    transition: transform 0.15s ease;
+}
+
+.splash-reads__blurb {
+    font-size: clamp(0.9rem, 1.8vw, 0.98rem);
+    line-height: 1.45;
+    color: var(--cs-muted);
+    text-wrap: pretty;
+}
+
+html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-reads__card {
+    background: hsl(0 0% 100%);
+    border-color: hsl(228 14% 88%);
+    box-shadow: 0 1px 0 hsl(0 0% 100% / 0.8) inset, 0 8px 20px hsl(228 30% 40% / 0.05);
+
+    &:hover {
+        border-color: color-mix(in srgb, var(--cs-primary-bg) 35%, hsl(228 14% 88%));
+        background: hsl(0 0% 100%);
     }
 }

@@ -1,7 +1,9 @@
 ---
 /**
- * Homepage auth beat — Bearer extraction; you verify however you already do.
+ * Auth card — Bearer extraction; you verify however you already do.
  */
+import SplashIcon from './SplashIcon.astro';
+
 const providers = [
 	{name: 'Clerk', src: '/logos/clerk.svg'},
 	{name: 'Auth0', src: '/logos/auth0.svg'},
@@ -10,10 +12,13 @@ const providers = [
 ] as const;
 ---
 
-<section class="splash-section splash-band splash-auth" aria-labelledby="splash-auth-title">
-	<header class="splash-auth__intro">
-		<h2 id="splash-auth-title" class="splash-auth__title">Bring your own auth</h2>
-		<p class="splash-auth__lede">
+<article class="splash-pair__card splash-auth" aria-labelledby="splash-auth-title">
+	<header class="splash-pair__intro">
+		<span class="splash-pair__icon" data-tone="violet" aria-hidden="true">
+			<SplashIcon name="key" />
+		</span>
+		<h2 id="splash-auth-title" class="splash-pair__title">Bring your own auth</h2>
+		<p class="splash-pair__lede">
 			Callspec reads the Bearer token from each request. Wire authenticate on your spec to verify
 			it and return context — your existing provider or session logic.
 		</p>
@@ -39,4 +44,4 @@ const providers = [
 		</ul>
 		<span class="splash-see">or yours</span>
 	</div>
-</section>
+</article>

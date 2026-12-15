@@ -6,9 +6,10 @@ import SplashFlow from '../components/SplashFlow.astro';
 import SplashDemo from '../components/SplashDemo.astro';
 import SplashSdk from '../components/SplashSdk.astro';
 import SplashAgents from '../components/SplashAgents.astro';
-import SplashUploads from '../components/SplashUploads.astro';
-import SplashAuth from '../components/SplashAuth.astro';
-import SplashSupport from '../components/SplashSupport.astro';
+import SplashPair from '../components/SplashPair.astro';
+import SplashProblem from '../components/SplashProblem.astro';
+import SplashReads from '../components/SplashReads.astro';
+import SplashCta from '../components/SplashCta.astro';
 
 const actions = [
 	{
@@ -26,19 +27,20 @@ const actions = [
 ---
 
 <SplashPage
-	title="Callspec — HTTP API server, MCP, SDK, docs, and OpenAPI from one route"
-	description="Spec-first TypeScript RPC. Define a route once and get an HTTP API server, MCP, SDK, docs, and OpenAPI from the same contract."
+	title="Callspec — API server, MCP, SDK, docs, and OpenAPI spec from one route"
+	description="Spec-first TypeScript RPC. Define a route once and get an API server, MCP, SDK, docs, and OpenAPI spec from the same contract."
 >
 	<SplashHomeHero
 		title="Callspec"
 		headline="Stop duct-taping your API stack."
 		actions={actions}
 	/>
+	<SplashSdk />
 	<SplashFlow />
 	<SplashDemo />
-	<SplashSdk />
 	<SplashAgents />
-	<SplashUploads />
-	<SplashAuth />
-	<SplashSupport />
+	<SplashPair />
+	<SplashProblem />
+	<SplashReads />
+	<SplashCta actions={actions} />
 </SplashPage>

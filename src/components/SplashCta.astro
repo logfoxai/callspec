@@ -1,0 +1,21 @@
+---
+/**
+ * Bottom-of-page CTAs — same actions as the hero after a long scroll.
+ */
+import SplashHeroActions from './SplashHeroActions.astro';
+import type {SplashHeroActionList} from '../splashHeroTypes';
+
+interface Props {
+	actions: SplashHeroActionList;
+}
+
+const {actions} = Astro.props;
+---
+
+<section class="splash-section splash-cta" aria-labelledby="splash-cta-title">
+	<header class="splash-cta__intro">
+		<h2 id="splash-cta-title" class="splash-cta__title">Ready to try it?</h2>
+		<p class="splash-cta__lede">One TypeScript route. The rest ships with it.</p>
+	</header>
+	<SplashHeroActions actions={actions} />
+</section>

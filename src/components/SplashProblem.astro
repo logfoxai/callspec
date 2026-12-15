@@ -1,0 +1,41 @@
+---
+/**
+ * Closing beat — duct-taped tech soup vs one TypeScript contract.
+ * Sits above the shared oss-docs Discord footer.
+ */
+import SplashPile from './SplashPile.astro';
+
+/** Absurd REST path — the pile graphic is what you get when you bikeshed URLs instead of RPC. */
+const restPath =
+	'/api/v2/orgs/acme-corp/teams/platform/products/catalog/items/12345/variants/67890/inventory/snapshots/latest?include=openapi,docs,sdk,mcp,validators,types&expand=errors,metadata&fields=id,name,sku,price,currency,stock,warehouse,supplier,audit&filter[status]=active&sort=-updated_at&page[size]=50&page[cursor]=eyJpZCI6ImN1cnNvciJ9';
+---
+
+<section class="splash-section splash-problem" aria-label="Why Callspec">
+	<div class="splash-problem__band">
+		<div class="splash-problem__lead">
+			<p>
+				Most teams duct-tape the same API across REST routes, OpenAPI specs, DIY clients,
+				docs, types, validators and MCP. That's a ton of repetitive work and brittle code that drifts.
+			</p>
+		</div>
+		<figure class="splash-problem__browser">
+			<div class="splash-problem__chrome">
+				<span class="splash-problem__dots" aria-hidden="true"></span>
+				<div class="splash-problem__url">
+					<span class="splash-problem__method">GET</span>
+					<span class="splash-problem__path">{restPath}</span>
+				</div>
+			</div>
+			<div class="splash-problem__viewport">
+				<SplashPile />
+			</div>
+		</figure>
+		<div class="splash-problem__follow">
+			<p>
+				Instead, define each route once in TypeScript — inputs, outputs, and errors — and Callspec
+				ships the HTTP API server, SDK, docs, OpenAPI, and MCP from that contract. One source of truth,
+				unit-testable, no drift.
+			</p>
+		</div>
+	</div>
+</section>

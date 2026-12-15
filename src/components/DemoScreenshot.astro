@@ -1,6 +1,6 @@
 ---
 /**
- * Chirp docs UI screenshot — dark capture on light theme, light capture on dark theme.
+ * Chirp docs UI screenshot — light capture on light theme, dark capture on dark theme.
  */
 interface Props {
 	link?: string;
@@ -24,7 +24,7 @@ const alt =
 			<a href={link} class="demo-screenshot__link" {...linkAttrs}>
 				<img
 					class="demo-screenshot__img demo-screenshot__img--for-light"
-					src="/demo-screenshot-dark.png"
+					src="/demo-screenshot-light.png"
 					alt={alt}
 					width="1600"
 					height="1000"
@@ -32,7 +32,7 @@ const alt =
 				/>
 				<img
 					class="demo-screenshot__img demo-screenshot__img--for-dark"
-					src="/demo-screenshot-light.png"
+					src="/demo-screenshot-dark.png"
 					alt=""
 					width="1600"
 					height="1000"
@@ -44,7 +44,7 @@ const alt =
 			<>
 				<img
 					class="demo-screenshot__img demo-screenshot__img--for-light"
-					src="/demo-screenshot-dark.png"
+					src="/demo-screenshot-light.png"
 					alt={alt}
 					width="1600"
 					height="1000"
@@ -52,7 +52,7 @@ const alt =
 				/>
 				<img
 					class="demo-screenshot__img demo-screenshot__img--for-dark"
-					src="/demo-screenshot-light.png"
+					src="/demo-screenshot-dark.png"
 					alt=""
 					width="1600"
 					height="1000"
@@ -63,3 +63,49 @@ const alt =
 		)
 	}
 </figure>
+
+{/*
+  Theme swap used to live in starlight-custom.css; that file went away with oss-docs.
+  Keep styles on the component so splash + docs-ui both get them.
+*/}
+<style is:global>
+	.demo-screenshot {
+		display: block;
+		margin-inline: auto;
+		width: 100%;
+		max-width: 64rem;
+		min-width: 0;
+	}
+
+	.demo-screenshot__link {
+		display: block;
+		max-width: 100%;
+		border-radius: 0.65rem;
+		border: 1px solid var(--docs-border, var(--cs-line, var(--sl-color-hairline)));
+		overflow: hidden;
+	}
+
+	.demo-screenshot__img {
+		display: block;
+		width: 100%;
+		height: auto;
+		max-width: 100%;
+		border-radius: 0.65rem;
+	}
+
+	.demo-screenshot:not(:has(.demo-screenshot__link)) .demo-screenshot__img {
+		border: 1px solid var(--docs-border, var(--cs-line, var(--sl-color-hairline)));
+	}
+
+	.demo-screenshot__img--for-dark {
+		display: none;
+	}
+
+	html[data-theme='dark'] .demo-screenshot__img--for-light {
+		display: none;
+	}
+
+	html[data-theme='dark'] .demo-screenshot__img--for-dark {
+		display: block;
+	}
+</style>
