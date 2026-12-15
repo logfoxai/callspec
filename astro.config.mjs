@@ -10,8 +10,8 @@ export default defineConfig(
             site: 'https://callspec.logfox.ai',
             repo: 'logfoxai/callspec',
             description:
-                'Spec-first TypeScript RPC. Define a route once and get an HTTP API server, MCP, SDK, docs, and OpenAPI from the same contract.',
-            ogImageAlt: 'Callspec — HTTP API server, MCP, SDK, docs, and OpenAPI from one route',
+                'Spec-first TypeScript RPC. Define a route once and get an API server, MCP, SDK, docs, and OpenAPI spec from the same contract.',
+            ogImageAlt: 'Callspec — API server, MCP, SDK, docs, and OpenAPI spec from one route',
             search: {
                 lead: 'Search the guides, the API, and more.',
                 suggestions: ['route', 'mountSpec', 'SDK', 'MCP', 'auth', 'errors'],

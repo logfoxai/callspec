@@ -4,7 +4,7 @@
     <source srcset="assets/callspec-lockup-light.svg" media="(prefers-color-scheme: light)" />
     <img src="assets/callspec-lockup-light.svg" height="56" alt="callspec" />
   </picture>
-  <h3 align="center">One TypeScript route → HTTP API server, MCP, SDK, docs, and OpenAPI.</h3>
+  <h3 align="center">One TypeScript route → API server, MCP, SDK, docs, and OpenAPI spec.</h3>
   <p align="center">
     <strong>For humans:</strong>
     <a href="https://callspec.logfox.ai">callspec.logfox.ai</a>
@@ -20,7 +20,7 @@
 
 Most teams duct-tape the same API across REST routes, OpenAPI specs, DIY clients, docs, types, validators and MCP. That's a ton of repetitive work and brittle code that drifts.
 
-Instead, define each route once in TypeScript — inputs, outputs, and errors — and Callspec ships the server, SDK, docs, OpenAPI, and MCP from that contract. One source of truth, unit-testable, no drift.
+Instead, define each route once in TypeScript — inputs, outputs, and errors — and Callspec ships the HTTP API server, SDK, docs, OpenAPI, and MCP from that contract. One source of truth, unit-testable, no drift.
 
 On the frontend you call `api.searchPosts({…})` and get a **Result** back — success value or a typed error `code` you can switch on. Same methods, same types, same errors as the server and as agents on MCP. Unit-test the real handler with `.handler(input, ctx)` — no HTTP, no `req`/`res`.
 

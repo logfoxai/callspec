@@ -8,6 +8,8 @@ import SplashSdk from '../components/SplashSdk.astro';
 import SplashAgents from '../components/SplashAgents.astro';
 import SplashPair from '../components/SplashPair.astro';
 import SplashProblem from '../components/SplashProblem.astro';
+import SplashReads from '../components/SplashReads.astro';
+import SplashCta from '../components/SplashCta.astro';
 
 const actions = [
 	{
@@ -25,8 +27,8 @@ const actions = [
 ---
 
 <SplashPage
-	title="Callspec — HTTP API server, MCP, SDK, docs, and OpenAPI from one route"
-	description="Spec-first TypeScript RPC. Define a route once and get an HTTP API server, MCP, SDK, docs, and OpenAPI from the same contract."
+	title="Callspec — API server, MCP, SDK, docs, and OpenAPI spec from one route"
+	description="Spec-first TypeScript RPC. Define a route once and get an API server, MCP, SDK, docs, and OpenAPI spec from the same contract."
 >
 	<SplashHomeHero
 		title="Callspec"
@@ -39,4 +41,6 @@ const actions = [
 	<SplashAgents />
 	<SplashPair />
 	<SplashProblem />
+	<SplashReads />
+	<SplashCta actions={actions} />
 </SplashPage>

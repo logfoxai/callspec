@@ -2,6 +2,8 @@
 /**
  * Uploads card — small files on the same RPC.
  */
+import SplashIcon from './SplashIcon.astro';
+
 const clientCode = `<span class="tok-kw">const</span> result = <span class="tok-kw">await</span> <span class="tok-fn">api</span>.<span class="tok-fn">upload</span>({
   file: input.files[0],
   caption: <span class="tok-str">'hi'</span>,
@@ -10,6 +12,9 @@ const clientCode = `<span class="tok-kw">const</span> result = <span class="tok-
 
 <article class="splash-pair__card splash-uploads" aria-labelledby="splash-uploads-title">
 	<header class="splash-pair__intro">
+		<span class="splash-pair__icon" data-tone="blue" aria-hidden="true">
+			<SplashIcon name="upload" />
+		</span>
 		<h2 id="splash-uploads-title" class="splash-pair__title">We do file uploads too</h2>
 		<p class="splash-pair__lede">
 			Small files on the same RPC — avatars, CSVs, a PDF. Same handler, same generated client,

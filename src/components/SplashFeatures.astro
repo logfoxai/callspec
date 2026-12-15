@@ -1,77 +1,55 @@
 ---
 /**
- * Homepage highlight strip — product pillars + OSS trust card.
- * The FOSS card leads on wide layouts and is omitted at 2×2 / stacked breakpoints.
+ * Homepage highlight strip — product pillars under the hero.
  */
 import SplashIcon from './SplashIcon.astro';
 import type {SplashIconName} from './SplashIcon.astro';
 
 const features = [
 	{
-		tone: 'amber',
-		title: 'Open source',
-		copy: 'MIT licensed — free to use and\u00A0fork.',
-		icon: 'unlock',
-		wideOnly: true,
-	},
-	{
 		tone: 'cyan',
 		title: 'Typed RPC routes',
-		copy:
-			'Fully-typed methods like getProductById — not <a href="https://leehanchung.github.io/blogs/2025/05/17/mcp-is-not-rest-api/" target="_blank" rel="noopener noreferrer">bikeshedding REST</a>.',
-		copyHtml: true,
+		copy: 'Fully-typed methods like getProductById. Not resource URLs and HTTP\u00A0verbs.',
 		icon: 'rpc',
-		wideOnly: false,
 	},
 	{
 		tone: 'rose',
 		title: 'Structured errors',
-		copy: 'Errors as values with typed codes — no try/catch\u00A0needed.',
+		copy: 'Typed Result codes. No try/catch, no status guessing.',
 		icon: 'shield',
-		wideOnly: false,
 	},
 	{
 		tone: 'green',
 		title: 'Test without HTTP',
-		copy: 'Unit-test handler(input, ctx) — no server\u00A0setup.',
+		copy: 'Unit-test the real handlers. No server\u00A0setup.',
 		icon: 'test',
-		wideOnly: false,
 	},
 	{
 		tone: 'mcp',
 		title: 'MCP included',
-		copy: 'Same routes become Cursor/Claude tools — no second\u00A0spec.',
+		copy: 'Same routes become Cursor/Claude tools. No second\u00A0spec.',
 		icon: 'mcp',
-		wideOnly: false,
 	},
 ] as const satisfies ReadonlyArray<{
 	tone: string;
 	title: string;
 	copy: string;
-	copyHtml?: boolean;
 	icon: SplashIconName;
-	wideOnly: boolean;
 }>;
 ---
 
 <section class="splash-features" aria-label="Product highlights">
 	<ul class="splash-features__list">
 		{
-			features.map(({tone, title, copy, copyHtml, icon, wideOnly}) => (
-				<li class:list={['splash-features__item', wideOnly && 'splash-features__item--wide-only']}>
+			features.map(({tone, title, copy, icon}) => (
+				<li class="splash-features__item">
 					<span class="splash-features__media">
 						<span class="splash-features__icon" data-tone={tone} aria-hidden="true">
 							<SplashIcon name={icon} />
 						</span>
 					</span>
 					<h3 class="splash-features__title">{title}</h3>
-					{
-						copyHtml ? (
-							<p class="splash-features__copy splash-features__copy--rpc" set:html={copy} />
-						) : (
-							<p class="splash-features__copy">{copy}</p>
-						)
-					}
+					<p class="splash-features__copy">{copy}</p>
 				</li>
 			))
 		}
