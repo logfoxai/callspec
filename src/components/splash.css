@@ -126,14 +126,14 @@ html:not([data-has-sidebar]):has(.splash-page) {
     pointer-events: none;
 }
 
-.splash-hero {
+/* Beat oss-docs `.splash-page .splash-hero { padding-block: … 0 }` — features need room above the hairline. */
+.splash-page .splash-hero {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     gap: var(--splash-intro-gap);
-    /* Keep bottom flush so the next section's hairline sits under the features. */
-    padding-block: var(--splash-section-pad-y) 0;
+    padding-block: var(--splash-section-pad-y);
     position: relative;
     z-index: 1;
 
