@@ -28,6 +28,7 @@ const required = [
 	'splash-demo',
 	'splash-sdk',
 	'splash-agents',
+	'splash-pair',
 	'splash-uploads',
 	'splash-auth',
 	'splash-problem',

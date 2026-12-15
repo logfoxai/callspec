@@ -576,11 +576,11 @@ html[data-theme='dark'] .splash-demo .splash-hero__actions .sl-link-button.splas
     }
 }
 
-html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] :is(.splash-demo, .splash-agents, .splash-auth) {
+html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] :is(.splash-demo, .splash-agents, .splash-pair) {
     .splash-demo__lede,
     .splash-sdk__lede,
     .splash-agents__lede,
-    .splash-auth__lede {
+    .splash-pair__lede {
         color: color-mix(in srgb, var(--cs-ink) 88%, var(--cs-muted));
     }
 }
@@ -620,7 +620,7 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] :is(.splash-d
 .splash-demo,
 .splash-sdk,
 .splash-agents,
-.splash-auth,
+.splash-pair,
 .splash-problem {
     display: flex;
     flex-direction: column;
@@ -630,7 +630,7 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] :is(.splash-d
 .splash-demo,
 .splash-sdk,
 .splash-agents,
-.splash-auth {
+.splash-pair {
     align-items: center;
 }
 
@@ -642,7 +642,7 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] :is(.splash-d
 .splash-demo__title,
 .splash-sdk__title,
 .splash-agents__title,
-.splash-auth__title {
+.splash-pair__title {
     margin: 0;
     padding-block: 0;
     font-family: var(--cs-font-heading);
@@ -656,9 +656,12 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] :is(.splash-d
 
 .splash-how__title,
 .splash-demo__title,
-.splash-agents__title,
-.splash-auth__title {
+.splash-agents__title {
     text-align: center;
+}
+
+.splash-pair__title {
+    font-size: clamp(1.25rem, 2.4vw, 1.55rem);
 }
 
 /* ─── Duct-taped tech stack graphic ──────────────────────────────────────── */
@@ -1274,8 +1277,7 @@ html[data-theme='light'] .splash-agents__icon {
 }
 
 .splash-demo__intro,
-.splash-agents__intro,
-.splash-auth__intro {
+.splash-agents__intro {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1288,7 +1290,7 @@ html[data-theme='light'] .splash-agents__icon {
 .splash-demo__lede,
 .splash-sdk__lede,
 .splash-agents__lede,
-.splash-auth__lede {
+.splash-pair__lede {
     margin: 0;
     max-width: 36rem;
     font-size: clamp(0.98rem, 2.4vw, 1.05rem);
@@ -1410,14 +1412,70 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-sdk__
     .tok-cm { color: hsl(228 10% 46%); }
 }
 
+/* ─── Uploads + auth pair ────────────────────────────────────────────────── */
+
+.splash-pair__grid {
+    display: grid;
+    gap: var(--splash-section-inner-gap);
+    width: 100%;
+    max-width: 64rem;
+    min-width: 0;
+    grid-template-columns: 1fr;
+
+    @media (min-width: 52rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+    }
+}
+
+.splash-pair__card {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 2.2vw, 1.35rem);
+    margin: 0;
+    min-width: 0;
+    padding: clamp(1.25rem, 2.8vw, 1.75rem);
+    border-radius: 0.85rem;
+    border: 1px solid var(--cs-line);
+    background: color-mix(in srgb, var(--cs-surface, hsl(228 14% 11%)) 88%, transparent);
+    box-sizing: border-box;
+}
+
+.splash-pair__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--splash-intro-gap);
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+}
+
+.splash-pair__lede {
+    max-width: none;
+}
+
+.splash-pair__figure {
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    margin-top: auto;
+}
+
+html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-pair__card {
+    background: hsl(0 0% 100%);
+    border-color: hsl(228 14% 88%);
+    box-shadow: 0 1px 0 hsl(0 0% 100% / 0.8) inset, 0 12px 28px hsl(228 30% 40% / 0.06);
+}
+
 /* ─── Auth providers ─────────────────────────────────────────────────────── */
 
 .splash-auth__works {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0.5rem 0.75rem;
+    margin-top: auto;
 }
 
 .splash-auth__providers {
