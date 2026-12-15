@@ -266,19 +266,20 @@ html:not([data-has-sidebar]):has(.splash-page) {
         transform: translateX(-0.2rem);
     }
 
-    /* Primary — brand purple, brighter on hover. */
+    /* Fill is ::before via --btn-fill (oss-docs docs-brand-buttons). */
     &.primary {
         font-weight: 600;
-        color: var(--cs-primary-fg);
-        background: var(--cs-primary-bg);
+        --btn-fill: var(--docs-btn-primary);
+        background: transparent;
+        color: var(--docs-btn-on-primary);
 
         &:hover {
-            color: var(--splash-primary-hover-fg);
-            background: var(--splash-primary-hover-bg);
+            --btn-fill: var(--splash-primary-hover-bg, var(--docs-btn-primary));
+            color: var(--splash-primary-hover-fg, var(--docs-btn-on-primary));
         }
 
         &:focus-visible {
-            outline: 2px solid var(--cs-primary-bg);
+            outline: 2px solid var(--docs-btn-primary);
             outline-offset: 3px;
         }
     }
@@ -536,82 +537,81 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-probl
     }
 }
 
-html[data-theme='dark'] .splash-hero__actions .sl-link-button.primary {
-    --cs-btn-fill: var(--cs-primary-bg);
-
-    &:hover {
-        --cs-btn-fill: var(--splash-primary-hover-bg);
-    }
-}
-
+/* Splash secondary — busker grey fill + ink label, wired to oss-docs --btn-fill. */
 html[data-theme='dark'] .splash-hero__actions .sl-link-button.secondary {
-    --cs-btn-fill: var(--splash-hero-secondary-bg);
-    background: var(--splash-hero-secondary-bg);
+    --btn-fill: var(--splash-hero-secondary-bg);
+    background: transparent;
+    border: none;
+    box-shadow: none;
     color: var(--cs-ink);
 
     &:hover {
-        --cs-btn-fill: var(--splash-secondary-hover-bg);
-        background: var(--splash-secondary-hover-bg);
+        --btn-fill: var(--splash-secondary-hover-bg);
         color: var(--splash-secondary-hover-fg);
     }
 }
 
 html[data-theme='dark'] .splash-demo .splash-hero__actions .sl-link-button.secondary:not(.splash-demo__run-local) {
-    --cs-btn-fill: var(--splash-demo-secondary-bg);
-    background: var(--splash-demo-secondary-bg);
+    --btn-fill: var(--splash-demo-secondary-bg);
+    background: transparent;
+    border: none;
+    box-shadow: none;
     color: var(--cs-ink);
 
     &:hover {
-        --cs-btn-fill: var(--splash-demo-secondary-hover-bg);
-        background: var(--splash-demo-secondary-hover-bg);
+        --btn-fill: var(--splash-demo-secondary-hover-bg);
         color: var(--splash-secondary-hover-fg);
     }
 }
 
 html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-hero .splash-hero__actions .sl-link-button.secondary {
-    --cs-btn-light-fill: var(--splash-hero-secondary-bg);
-    background: var(--splash-hero-secondary-bg);
+    --btn-fill: var(--splash-hero-secondary-bg);
+    background: transparent;
+    border: none;
+    box-shadow: none;
     color: var(--cs-ink);
 
     &:hover {
-        --cs-btn-light-fill: var(--splash-secondary-hover-bg);
-        background: var(--splash-secondary-hover-bg);
+        --btn-fill: var(--splash-secondary-hover-bg);
         color: var(--splash-secondary-hover-fg);
     }
 }
 
 html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-demo .splash-hero__actions .sl-link-button.secondary:not(.splash-demo__run-local) {
-    --cs-btn-light-fill: var(--splash-demo-secondary-bg);
-    background: var(--splash-demo-secondary-bg);
+    --btn-fill: var(--splash-demo-secondary-bg);
+    background: transparent;
+    border: none;
+    box-shadow: none;
     color: var(--cs-ink);
 
     &:hover {
-        --cs-btn-light-fill: var(--splash-demo-secondary-hover-bg);
-        background: var(--splash-demo-secondary-hover-bg);
+        --btn-fill: var(--splash-demo-secondary-hover-bg);
         color: var(--splash-secondary-hover-fg);
     }
 }
 
 html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-demo .splash-hero__actions .sl-link-button.splash-demo__run-local {
-    --cs-btn-light-fill: var(--splash-demo-secondary-bg);
-    background: var(--splash-demo-secondary-bg);
+    --btn-fill: var(--splash-demo-secondary-bg);
+    background: transparent;
+    border: none;
+    box-shadow: none;
     color: var(--cs-ink);
 
     &:hover {
-        --cs-btn-light-fill: var(--splash-hero-secondary-bg);
-        background: var(--splash-hero-secondary-bg);
+        --btn-fill: var(--splash-hero-secondary-bg);
         color: var(--cs-ink);
     }
 }
 
 html[data-theme='dark'] .splash-demo .splash-hero__actions .sl-link-button.splash-demo__run-local {
-    --cs-btn-fill: var(--splash-demo-secondary-bg);
-    background: var(--splash-demo-secondary-bg);
+    --btn-fill: var(--splash-demo-secondary-bg);
+    background: transparent;
+    border: none;
+    box-shadow: none;
     color: var(--cs-ink);
 
     &:hover {
-        --cs-btn-fill: var(--splash-demo-secondary-hover-bg);
-        background: var(--splash-demo-secondary-hover-bg);
+        --btn-fill: var(--splash-demo-secondary-hover-bg);
         color: var(--splash-secondary-hover-fg);
     }
 }
