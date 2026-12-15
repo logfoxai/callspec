@@ -198,6 +198,18 @@ html:not([data-has-sidebar]):has(.splash-page) {
     align-items: center;
     gap: 0.85rem;
     margin: 0.5rem 0 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    @media (max-width: 28rem) {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 18.5rem;
+        margin-inline: auto;
+        gap: 0.65rem;
+    }
 }
 
 .splash-hero .splash-hero__actions {
@@ -210,20 +222,27 @@ html:not([data-has-sidebar]):has(.splash-page) {
     align-items: center;
     justify-content: center;
     font-family: var(--cs-font-heading);
-    font-size: 1.2rem;
+    font-size: clamp(1.05rem, 3.6vw, 1.2rem);
     font-weight: 600;
     letter-spacing: -0.015em;
     height: 3.5rem;
     min-height: 3.5rem;
-    padding: 0 1.85rem;
+    padding: 0 clamp(1.15rem, 4vw, 1.85rem);
     border: none;
     border-radius: 0.65rem;
     line-height: 1;
     gap: 0.65rem;
+    max-width: 100%;
     transition:
         background-color 0.15s ease,
         color 0.15s ease,
         box-shadow 0.15s ease;
+
+    @media (max-width: 28rem) {
+        width: 100%;
+        height: 3.1rem;
+        min-height: 3.1rem;
+    }
 
     /* Beat Starlight LinkButton desktop padding/type (50rem media). */
     @media (min-width: 50rem) {
@@ -271,8 +290,8 @@ html:not([data-has-sidebar]):has(.splash-page) {
 
 .splash-hero {
     .splash-features {
-        --feature-media: clamp(2.85rem, 4.5vw, 3.35rem);
-        --feature-gap: 0.45rem;
+        --feature-media: clamp(2.65rem, 8vw, 3.35rem);
+        --feature-gap: 0.4rem;
         --feature-title-lines: 2;
         --feature-title-lh: 1.22;
 
@@ -284,9 +303,11 @@ html:not([data-has-sidebar]):has(.splash-page) {
         animation: splash-fade-up 0.65s ease 0.2s both;
 
         .splash-features__list {
-            gap: clamp(1rem, 2.5vw, 1.5rem);
+            /* Phone / tablet: 2×2 of the four product pillars */
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(1.15rem, 3.5vw, 1.75rem) clamp(0.75rem, 2.5vw, 1.25rem);
 
-            @media (min-width: 48rem) {
+            @media (min-width: 64rem) {
                 grid-template-columns: repeat(5, minmax(0, 1fr));
                 grid-template-rows: var(--feature-media) auto auto;
                 gap: clamp(0.65rem, 1.4vw, 1.15rem);
@@ -294,40 +315,59 @@ html:not([data-has-sidebar]):has(.splash-page) {
         }
 
         .splash-features__item {
-            padding: 0 clamp(0.5rem, 1.2vw, 0.85rem);
+            padding: 0;
+            align-items: center;
+            text-align: center;
 
-            @media (min-width: 48rem) {
+            @media (min-width: 64rem) {
                 display: grid;
                 grid-template-rows: subgrid;
                 grid-row: span 3;
                 row-gap: var(--feature-gap);
+                padding: 0 clamp(0.5rem, 1.2vw, 0.85rem);
             }
         }
 
         .splash-features__item--wide-only {
-            display: flex;
+            display: none;
 
-            @media (min-width: 48rem) {
+            @media (min-width: 64rem) {
                 display: grid;
             }
         }
 
+        .splash-features__media {
+            width: var(--feature-media);
+            height: var(--feature-media);
+            flex-basis: var(--feature-media);
+        }
+
         .splash-features__icon svg {
-            width: clamp(2.5rem, 4.2vw, 3.1rem);
-            height: clamp(2.5rem, 4.2vw, 3.1rem);
+            width: clamp(2.35rem, 7vw, 3.1rem);
+            height: clamp(2.35rem, 7vw, 3.1rem);
         }
 
         .splash-features__title {
-            font-size: clamp(0.92rem, 1.55vw, 1.05rem);
+            font-size: clamp(0.95rem, 3.2vw, 1.05rem);
             font-weight: 600;
             letter-spacing: -0.022em;
-            min-height: calc(1em * var(--feature-title-lh) * var(--feature-title-lines));
+            min-height: 0;
+            width: 100%;
+
+            @media (min-width: 64rem) {
+                min-height: calc(1em * var(--feature-title-lh) * var(--feature-title-lines));
+            }
         }
 
         .splash-features__copy {
-            max-width: clamp(12rem, 14vw, 14.5rem);
-            font-size: clamp(0.85rem, 1.25vw, 0.92rem);
+            max-width: none;
+            width: 100%;
+            font-size: clamp(0.82rem, 2.8vw, 0.92rem);
             line-height: 1.42;
+
+            @media (min-width: 64rem) {
+                max-width: clamp(12rem, 14vw, 14.5rem);
+            }
         }
     }
 
