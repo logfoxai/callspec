@@ -144,6 +144,7 @@ html:not([data-has-sidebar]):has(.splash-page) {
     align-items: center;
     text-align: center;
     gap: var(--splash-intro-gap);
+    /* Keep bottom flush so the next section's hairline sits under the features. */
     padding-block: var(--splash-section-pad-y) 0;
     position: relative;
     z-index: 1;
@@ -645,8 +646,8 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] :is(.splash-d
     padding-block: var(--splash-section-pad-y);
 }
 
-.splash-section + .splash-section::before,
-.splash-hero + .splash-section::before {
+/* Same full-bleed hairline as oss-docs `.docs-support` / `.logfox-promo`. */
+.splash-section + .splash-section::before {
     content: '';
     position: absolute;
     inset-inline: -100vmax;
@@ -654,6 +655,11 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] :is(.splash-d
     height: 1px;
     background: var(--docs-hairline, var(--sl-color-hairline));
     pointer-events: none;
+}
+
+/* Discord/support block already draws its own top hairline — sit flush against it. */
+html:has(.splash-page) .site-footer {
+    margin-top: 0;
 }
 
 .splash-how,
