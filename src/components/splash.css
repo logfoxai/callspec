@@ -126,14 +126,18 @@ html:not([data-has-sidebar]):has(.splash-page) {
     pointer-events: none;
 }
 
-/* Beat oss-docs `.splash-page .splash-hero { padding-block: … 0 }` — features need room above the hairline. */
+/*
+ * oss-docs ships `.splash-page .splash-hero { padding-block: … 0 }` and its bundle
+ * loads after this file in production — pad the features strip itself so the hairline
+ * cannot sit flush under the copy.
+ */
 .splash-page .splash-hero {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     gap: var(--splash-intro-gap);
-    padding-block: var(--splash-section-pad-y);
+    padding-block: var(--splash-section-pad-y) 0;
     position: relative;
     z-index: 1;
 
@@ -240,6 +244,8 @@ html:not([data-has-sidebar]):has(.splash-page) {
         max-width: none;
         margin: var(--splash-intro-gap) 0 0;
         padding: 0;
+        /* Space before the next section’s top hairline (oss-docs zeroes hero padding-end). */
+        margin-block-end: var(--splash-section-pad-y);
         gap: 1rem;
         animation: splash-fade-up 0.65s ease 0.2s both;
 
