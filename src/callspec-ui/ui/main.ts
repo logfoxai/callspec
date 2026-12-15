@@ -11,7 +11,7 @@ import {callspecDocumentToUiSpec} from '../toUiSpec';
 import type {CallspecUiRoute} from '../types';
 import {CallspecDocumentError} from '../../callspecDocumentTypes';
 import {parseUiCallspecDocument} from '../parseUiDocument';
-import {showCopySuccess, tryCopyText} from '../../components/codeBlockTitles';
+import {showCopySuccess, tryCopyText} from './copyButton';
 import {codeBlock} from './highlight';
 import {exampleFromSchema} from './exampleFromSchema';
 import {initJsonEditor} from './jsonEditor';

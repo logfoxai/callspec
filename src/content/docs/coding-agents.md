@@ -8,7 +8,7 @@ In `src/content/docs/`, write em dashes as `&mdash;` in prose (not the Unicode `
 
 ## Callspec skill
 
-[`skills/callspec/SKILL.md`](../../skills/callspec/SKILL.md) (also in the npm package under `skills/`)
+[`skills/callspec/SKILL.md`](../../../skills/callspec/SKILL.md) (also in the npm package under `skills/`)
 
 **Cursor:** save as `.cursor/skills/callspec/SKILL.md` (or symlink that path to `node_modules/callspec/skills/callspec/SKILL.md` / this repo).
 

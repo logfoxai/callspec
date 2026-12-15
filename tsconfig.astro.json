@@ -5,7 +5,6 @@
     "src/content.config.ts",
     "src/components/**/*.astro",
     "src/components/**/*.ts",
-    "src/overrides/**/*.astro",
     "src/pages/**/*.astro",
     "src/splashHeroTypes.ts",
     "src/callspec-ui/ui/icons.ts",

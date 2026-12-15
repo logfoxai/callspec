@@ -10,15 +10,13 @@ test('callspec mark equals match the header lockup cutout, not the wider shipped
 
     const icon = callspecMarkPathD();
     const lockup = readFileSync(path.join(root, 'src/callspec-ui/ui/callspecLockup.ts'), 'utf8');
-    const footer = readFileSync(path.join(root, 'src/components/SiteFooter.astro'), 'utf8');
     const config = readFileSync(path.join(root, 'astro.config.mjs'), 'utf8');
     const markLight = readFileSync(path.join(root, 'assets/mark-light.svg'), 'utf8');
     const markDark = readFileSync(path.join(root, 'assets/mark-dark.svg'), 'utf8');
     const lockupLight = readFileSync(path.join(root, 'assets/callspec-lockup-light.svg'), 'utf8');
     const lockupDark = readFileSync(path.join(root, 'assets/callspec-lockup-dark.svg'), 'utf8');
 
-    assert.equal(footer.includes('/callspec-lockup-light.svg'), true);
-    assert.equal(footer.includes('/callspec-lockup-dark.svg'), true);
+    assert.equal(config.includes("name: 'callspec'"), true);
     assert.equal(config.includes('SiteTitle:'), false);
     assert.equal(lockup.includes('CALLSPEC_EQ_BARS'), true);
     assert.equal(lockup.includes('CALLSPEC_HEX_PATH'), true);

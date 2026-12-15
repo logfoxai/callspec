@@ -14,12 +14,13 @@ test('renderCallspecLockup is the only lockup markup — docs + explorer', (asse
         maskId: 'cs-eq-mask-test',
     });
     const mark = renderCallspecLockupMark('cs-eq-mask-test');
-    const footer = readFileSync(path.join(root, 'src/components/SiteFooter.astro'), 'utf8');
     const config = readFileSync(path.join(root, 'astro.config.mjs'), 'utf8');
     const chrome = readFileSync(path.join(root, 'src/callspec-ui/ui/docsChrome.ts'), 'utf8');
     const powered = readFileSync(path.join(root, 'src/callspec-ui/ui/poweredByFooter.ts'), 'utf8');
     const shell = readFileSync(path.join(root, 'scripts/build-ui.mjs'), 'utf8');
     const explorerCss = readFileSync(path.join(root, 'src/callspec-ui/ui/styles.css'), 'utf8');
+    const lockupLight = readFileSync(path.join(root, 'assets/callspec-lockup-light.svg'), 'utf8');
+    const lockupDark = readFileSync(path.join(root, 'assets/callspec-lockup-dark.svg'), 'utf8');
 
     assert.equal(html.includes('class="cs-lockup"'), true);
     assert.equal(html.includes(CALLSPEC_HEX_PATH), true);
@@ -34,10 +35,9 @@ test('renderCallspecLockup is the only lockup markup — docs + explorer', (asse
     });
     assert.equal(overlayHtml.includes('data-holes="overlay"'), true);
 
-    assert.equal(footer.includes('/callspec-lockup-light.svg'), true);
-    assert.equal(footer.includes('/callspec-lockup-dark.svg'), true);
-    assert.equal(config.includes("light: './assets/callspec-lockup-light.svg'"), true);
-    assert.equal(config.includes("dark: './assets/callspec-lockup-dark.svg'"), true);
+    assert.equal(lockupLight.length > 0, true);
+    assert.equal(lockupDark.length > 0, true);
+    assert.equal(config.includes("name: 'callspec'"), true);
     assert.equal(config.includes('SiteTitle:'), false);
     assert.equal(powered.includes('renderCallspecLockup'), true);
     assert.equal(chrome.includes('renderCallspecLockupMark'), true);

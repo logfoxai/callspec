@@ -65,6 +65,10 @@ for (const [url, filename] of nerdFonts) {
     const res = await fetch(url);
 
     if (!res.ok) {
+        if (fs.existsSync(dest)) {
+            console.log(`sync-fonts: keeping existing ${filename} (download ${res.status})`);
+            continue;
+        }
         console.error(`sync-fonts: failed to download ${url} (${res.status})`);
         process.exit(1);
     }

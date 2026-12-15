@@ -1,11 +1,11 @@
 /*
  * Callspec docs design tokens — shared palette + faces for Vite UI.
- * Colors/scale live in src/styles/docs-shared.css (Astro + Vite).
+ * Colors/scale live in docs-shared.css (explorer + docs chrome).
  */
 
-@import '../../styles/docs-shared.css';
+@import './docs-shared.css';
 
-/* Public /fonts/ — same files as src/styles/fonts.css (publicDir ./assets).
+/* Public /fonts/ — committed under assets/fonts (publicDir ./assets).
  * Lib build: rewriteExplorerCss → assets/fonts?no-inline. */
 @font-face {
     font-family: 'Inter Variable';
