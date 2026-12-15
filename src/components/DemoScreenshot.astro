@@ -63,3 +63,45 @@ const alt =
 		)
 	}
 </figure>
+
+{/*
+  Theme swap used to live in starlight-custom.css; that file went away with oss-docs.
+  Keep styles on the component so splash + docs-ui both get them.
+*/}
+<style is:global>
+	.demo-screenshot {
+		display: block;
+		margin-inline: auto;
+		width: 100%;
+		max-width: 64rem;
+		min-width: 0;
+	}
+
+	.demo-screenshot__link {
+		display: block;
+		max-width: 100%;
+		border-radius: 0.65rem;
+		overflow: hidden;
+	}
+
+	.demo-screenshot__img {
+		display: block;
+		width: 100%;
+		height: auto;
+		max-width: 100%;
+		border-radius: 0.65rem;
+		border: 1px solid var(--docs-border, var(--cs-line, var(--sl-color-hairline)));
+	}
+
+	.demo-screenshot__img--for-dark {
+		display: none;
+	}
+
+	html[data-theme='dark'] .demo-screenshot__img--for-light {
+		display: none;
+	}
+
+	html[data-theme='dark'] .demo-screenshot__img--for-dark {
+		display: block;
+	}
+</style>

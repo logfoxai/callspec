@@ -1352,13 +1352,9 @@ html[data-theme='light'] .splash-agents__icon {
     max-width: 64rem;
     background: transparent;
 
-    &.demo-screenshot .demo-screenshot__link {
-        border-radius: 0.65rem;
-
-        &:focus-visible {
-            outline: 2px solid var(--cs-cyan);
-            outline-offset: 3px;
-        }
+    &.demo-screenshot .demo-screenshot__link:focus-visible {
+        outline: 2px solid var(--cs-cyan);
+        outline-offset: 3px;
     }
 }
 
