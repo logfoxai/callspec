@@ -205,14 +205,20 @@ html:not([data-has-sidebar]):has(.splash-page) {
     animation: splash-fade-up 0.6s ease 0.18s both;
 }
 
-/* Hero CTA size only — fill/radius/weight come from oss-docs docs-brand-buttons. */
-.splash-page .splash-hero .splash-hero__actions .sl-link-button {
+/*
+ * Splash CTAs: size + kill Starlight's 1px/pill border. Hover is oss-docs --btn-scale only
+ * (no local fill/color/icon hover).
+ */
+.splash-page .splash-hero__actions .sl-link-button {
+    border: none;
+    border-radius: 0.625rem;
     font-size: clamp(1.0625rem, 2.3vw, 1.1875rem);
     min-height: 3.35rem;
     padding: 0.9rem clamp(2.1rem, 5.5vw, 2.85rem);
     max-width: 100%;
 
     &.secondary {
+        border: none;
         font-size: clamp(1.0625rem, 2.3vw, 1.1875rem);
         min-height: 3.35rem;
         padding: 0.9rem clamp(1.6rem, 4vw, 2.2rem);
@@ -220,20 +226,6 @@ html:not([data-has-sidebar]):has(.splash-page) {
 
     @media (max-width: 28rem) {
         width: 100%;
-    }
-
-    svg,
-    .splash-hero__cta-icon {
-        transition: transform 0.15s ease;
-        transition-delay: 1ms; /* crbug.com/575916161 */
-    }
-
-    &.sl-link-button--forward:hover svg {
-        transform: translateX(0.2rem);
-    }
-
-    &.sl-link-button--back:hover svg {
-        transform: translateX(-0.2rem);
     }
 }
 
@@ -463,11 +455,6 @@ html:not([data-has-sidebar]):has(.splash-page)[data-theme='light'] .splash-probl
     .splash-features,
     .splash-problem {
         animation: none;
-    }
-
-    .splash-page .splash-hero .splash-hero__actions .sl-link-button:hover svg,
-    .splash-page .splash-hero .splash-hero__actions .sl-link-button:active {
-        transform: none;
     }
 }
 
