@@ -1,6 +1,6 @@
 # Observability
 
-`mountSpec` logs out of the box. Every router it mounts writes structured JSON lines to stdout through [jsout](https://github.com/mhweiner/jsout), ready for CloudWatch, Datadog, Logfox, or any log pipeline that reads stdout.
+`mountSpec` logs out of the box. Every router it mounts writes structured JSON lines through [jsout](https://github.com/mhweiner/jsout), ready for CloudWatch, Datadog, Logfox, or any log pipeline. `info` lines go to stdout; `warn` and `error` lines, including unhandled errors, go to stderr. Collect both.
 
 | Log | When | `message` |
 |-----|------|-----------|
@@ -63,7 +63,7 @@ Each MCP `tools/call` emits one call event, so you can meter agent usage by tool
 | Field | Meaning |
 |-------|---------|
 | `surface` | `'mcp'` |
-| `route` | Route key (or the requested tool name when no tool matches) |
+| `route` | Route key; the requested tool name when no tool matches; `(missing)` when the request has no tool name |
 | `durationMs` | Wall time from request to result, rounded to whole milliseconds |
 | `outcome` | `'ok'` or `'error'` |
 | `code` | Builtin or domain code when `outcome` is `'error'`, or `TOOL_NOT_FOUND` / `TOOL_NAME_MISSING` / `TOOL_NOT_EXPOSED` |
