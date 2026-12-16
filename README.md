@@ -66,6 +66,7 @@ Same guides as [callspec.logfox.ai](https://callspec.logfox.ai). Links are repo-
 - [Authentication](src/content/docs/authentication.md)
 - [Request context](src/content/docs/request-context.md)
 - [Error handling](src/content/docs/error-handling.md)
+- [Observability](src/content/docs/observability.md)
 - [File uploads](src/content/docs/file-uploads.md)
 - [Outside Callspec](src/content/docs/outside-callspec.md)
 
