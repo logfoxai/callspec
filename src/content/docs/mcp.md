@@ -117,32 +117,44 @@ RPC returns the output directly and uses HTTP status codes for errors. MCP wraps
 
 ## Observability
 
-HTTP access logs (`logRequest` on the mount) still cover `POST /mcp` as one request line.
+With `logging` on (the default), each `tools/call` writes two log lines:
 
-Separately, each MCP **`tools/call`** emits a structured **call** event (jsout `info` by default when `logging` is on):
+- A **call event** (`message: "call"`): which tool ran, how long it took, and whether it succeeded, with the error code when it didn't.
+- A **request log** line (`message: "req"`) for the `POST /mcp` HTTP request, like any other request on the router.
 
-| Field | Meaning |
-|-------|---------|
-| `surface` | `'mcp'` |
-| `route` | Route key (or tool name when unknown) |
-| `durationMs` | Handler wall time |
-| `outcome` | `'ok'` or `'error'` |
-| `code` | Builtin/domain code (or synthetic `TOOL_NOT_FOUND`, …) when `outcome` is `'error'` |
+`initialize` and `tools/list` write only the request log line.
 
-This is **not** the HTTP access log &mdash; it is one event per tool invocation so you can meter agents without parsing MCP JSON-RPC bodies.
+Use call events for per-tool metrics. The request log can't tell tools apart, since every call is `POST /mcp`. It also shows `200` for most failed tool calls, because MCP returns tool errors as successful results with `isError: true`.
 
-```typescript
-import {mountSpec, type CallEvent} from 'callspec';
+A successful call:
 
-mountSpec(router, api, {
-    onCall: (event: CallEvent) => {
-        // Forward to Logfox / your sink later
-        console.log(event);
-    },
-});
+```json
+{"timestamp":"2026-12-16T00:53:17.280Z","level":"INFO","message":"call","data":{"surface":"mcp","route":"getProductById","durationMs":0,"outcome":"ok"}}
+{"timestamp":"2026-12-16T00:53:17.282Z","level":"INFO","message":"req","data":{"method":"POST","url":"/mcp","hostname":"127.0.0.1","ip":"::ffff:127.0.0.1","statusCode":200,"statusMessage":"OK","durationMs":8.205458}}
 ```
 
-Pass `onCall: () => {}` to keep HTTP access logs but silence call events. Pass `logging: false` to silence both (tests).
+The agent sent arguments that fail the input pred:
+
+```json
+{"timestamp":"2026-12-16T00:53:17.290Z","level":"INFO","message":"call","data":{"surface":"mcp","route":"getProductById","durationMs":0,"outcome":"error","code":"VALIDATION_ERROR"}}
+{"timestamp":"2026-12-16T00:53:17.290Z","level":"INFO","message":"req","data":{"method":"POST","url":"/mcp","hostname":"127.0.0.1","ip":"::ffff:127.0.0.1","statusCode":200,"statusMessage":"OK","durationMs":0.640333}}
+```
+
+The agent called a tool that doesn't exist:
+
+```json
+{"timestamp":"2026-12-16T00:53:17.297Z","level":"INFO","message":"call","data":{"surface":"mcp","route":"getProduct","durationMs":0,"outcome":"error","code":"TOOL_NOT_FOUND"}}
+{"timestamp":"2026-12-16T00:53:17.297Z","level":"INFO","message":"req","data":{"method":"POST","url":"/mcp","hostname":"127.0.0.1","ip":"::ffff:127.0.0.1","statusCode":200,"statusMessage":"OK","durationMs":0.35875}}
+```
+
+The handler threw unexpectedly, the one case where the request log shows `500`:
+
+```json
+{"timestamp":"2026-12-16T00:53:17.304Z","level":"INFO","message":"call","data":{"surface":"mcp","route":"boom","durationMs":0,"outcome":"error","code":"INTERNAL_ERROR"}}
+{"timestamp":"2026-12-16T00:53:17.304Z","level":"INFO","message":"req","data":{"method":"POST","url":"/mcp","hostname":"127.0.0.1","ip":"::ffff:127.0.0.1","statusCode":500,"statusMessage":"Internal Server Error","durationMs":0.425167}}
+```
+
+Call event fields, sending events to your own sink with `onCall`, and turning logs off: [Observability](./observability.md#call-events).
 
 ## Related
 
