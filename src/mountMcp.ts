@@ -9,7 +9,6 @@ import {
 import {executeRoute} from './executeRoute';
 import {resolveRouteContext} from './resolveRouteContext';
 import {isMcpEnabled, listMcpTools, routeMcpName} from './mcpTools';
-import type {ExportVisibility} from './routeVisibility';
 import type {Authenticate, RoutesMap} from './types';
 
 export type InternalMountMcpOptions = {
@@ -18,7 +17,7 @@ export type InternalMountMcpOptions = {
     instructions?: string
     /** Structured per-tool call events (MCP `tools/call`). */
     onCall?: OnCall
-    visibility?: ExportVisibility
+    includePrivate?: boolean
 };
 
 function toolError(message: string): { content: Array<{ type: 'text', text: string }>, isError: true } {
@@ -83,7 +82,7 @@ export function mountMcp<Ctx>(
 
             if (body?.method === 'tools/list') {
 
-                respond({tools: listMcpTools(routes, options.visibility)});
+                respond({tools: listMcpTools(routes, options.includePrivate)});
                 return;
 
             }

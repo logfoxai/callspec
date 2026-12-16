@@ -17,7 +17,7 @@ export type McpRouteConfig =
 
 export type RouteAuth = 'none' | 'bearer';
 
-/** Whether a route is on the public contract. Private routes still mount; they appear on docs/specs when visibility is `all`. */
+/** Whether a route is on the public contract. Private routes still mount; they appear on docs/specs when `includePrivate` is true. */
 export type RouteScope = 'public' | 'private';
 
 /** Default HTTP status for domain route errors when `status` is omitted. */

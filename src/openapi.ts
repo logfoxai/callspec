@@ -1,17 +1,21 @@
 import type {RoutesMap} from './types';
 import {joinRoutePath} from './metaDefaults';
-import {exportedRoutes, hasBearerRoutes, type ExportVisibility} from './routeVisibility';
+import {
+    exportedRoutes,
+    hasBearerRoutes,
+    resolveIncludePrivate,
+    type IncludePrivateOptions,
+} from './routeVisibility';
 import {openApiErrorResponses} from './routeErrorDocument';
 import {isMultipartRoute} from './file';
 import {inputJsonSchema} from './fileSchema';
 import {predToJsonSchema} from './routeDefaults';
 
-export type OpenApiOptions = {
+export type OpenApiOptions = IncludePrivateOptions & {
     title: string
     version: string
     basePath?: string
     description?: string
-    visibility?: ExportVisibility
 };
 
 export function emitOpenApi(
@@ -23,7 +27,7 @@ export function emitOpenApi(
     const basePath = options.basePath ?? '';
     const hasBearer = hasBearerRoutes(routes);
 
-    for (const [name, route] of Object.entries(exportedRoutes(routes, options.visibility))) {
+    for (const [name, route] of Object.entries(exportedRoutes(routes, resolveIncludePrivate(options, 'emitOpenApi')))) {
 
         const outputSchema = predToJsonSchema(route.output);
         const multipart = isMultipartRoute(route.input);

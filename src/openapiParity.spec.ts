@@ -239,7 +239,7 @@ test('emitOpenApi: bearer security only on private routes', (assert) => {
 
 });
 
-test('emitOpenApi: visibility all includes scope private routes', (assert) => {
+test('emitOpenApi: includePrivate includes scope private routes', (assert) => {
 
     const routes = {
         ping: route({
@@ -260,7 +260,7 @@ test('emitOpenApi: visibility all includes scope private routes', (assert) => {
     };
 
     const publicDoc = emitOpenApi(routes, {title: 'API', version: '1.0.0'});
-    const allDoc = emitOpenApi(routes, {title: 'API', version: '1.0.0', visibility: 'all'});
+    const allDoc = emitOpenApi(routes, {title: 'API', version: '1.0.0', includePrivate: true});
 
     const publicPaths = publicDoc.paths as Record<string, unknown>;
     const allPaths = allDoc.paths as Record<string, unknown>;

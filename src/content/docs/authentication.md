@@ -49,7 +49,7 @@ const api = new ApiClient({
 
 Set `meta.authHint`. OpenAPI Bearer security is derived from route `auth` automatically.
 
-`scope: 'private'` is documented when this mount uses `visibility: 'all'`. It does not change the auth gate. See [Auth and scope](./api-reference/auth-and-scope.md).
+`scope: 'private'` is documented when this mount uses `includePrivate: true`. It does not change the auth gate. See [Auth and scope](./api-reference/auth-and-scope.md).
 
 For richer context from headers and JWT claims, see [Request context](./request-context.md).
 

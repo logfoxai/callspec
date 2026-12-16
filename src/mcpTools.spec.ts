@@ -46,16 +46,16 @@ test('listMcpTools: omitted output schema is JSON null', (assert) => {
 
 });
 
-test('listMcpTools: default visibility omits scope private tools', (assert) => {
+test('listMcpTools: default omits scope private tools', (assert) => {
 
     assert.equal(listMcpTools(routes).map((tool) => tool.name).join(','), 'greet');
 
 });
 
-test('listMcpTools: visibility all includes scope private tools', (assert) => {
+test('listMcpTools: includePrivate includes scope private tools', (assert) => {
 
     assert.equal(
-        listMcpTools(routes, 'all').map((tool) => tool.name).sort().join(','),
+        listMcpTools(routes, true).map((tool) => tool.name).sort().join(','),
         'greet,purgeCache',
     );
 
