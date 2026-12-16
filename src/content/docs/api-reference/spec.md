@@ -10,7 +10,7 @@ spec({ routes, meta?, exports?, authenticate? })
 |--------|---------|-------------|
 | `routes` | &mdash; | Map of wired routes &mdash; see [Routes map](#routes-map). |
 | `meta` | `{}` | Spec title, docs UI branding, OpenAPI `info`, MCP server hints &mdash; see [Spec meta](#spec-meta). |
-| `exports` | &mdash; | Named runtyp preds for frontend codegen &mdash; see [Exports](#exports). |
+| `exports` | &mdash; | Named [runtyp](https://github.com/logfoxai/runtyp) preds for frontend codegen &mdash; see [Exports](#exports). |
 | `authenticate` | &mdash; | Bearer hook &mdash; required when any route uses `auth: 'bearer'`. See [Authentication](../authentication.md). |
 
 Throws at load time if any route uses `auth: 'bearer'` and `authenticate` is missing.
@@ -98,7 +98,7 @@ More: [Docs UI](../docs-ui.md) · [Branding](../docs-ui-branding.md) · [`mountS
 
 ## Exports
 
-Optional map of **named runtyp preds** that are not routes &mdash; shared form shapes, filters, enums for the frontend:
+Optional map of **named [runtyp](https://github.com/logfoxai/runtyp) preds** that are not routes &mdash; shared form shapes, filters, enums for the frontend:
 
 ```typescript
 import {product, productList} from './schemas/product';

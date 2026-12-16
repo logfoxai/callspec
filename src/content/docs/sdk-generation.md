@@ -1,6 +1,6 @@
 # SDK generation
 
-The CLI reads **`{mount}/callspec.json`** (mount URL or file path) and writes one TypeScript file: a typed **`ApiClient`**, route types, and a **`schemas`** object of runtyp preds (spec `exports` plus each route’s input/output). Shared form preds: [Shared validation](./shared-validation.md).
+The CLI reads **`{mount}/callspec.json`** (mount URL or file path) and writes one TypeScript file: a typed **`ApiClient`**, route types, and a **`schemas`** object of [runtyp](https://github.com/logfoxai/runtyp) preds (spec `exports` plus each route’s input/output). Shared form preds: [Shared validation](./shared-validation.md).
 
 ```bash
 # Live mount
@@ -20,7 +20,7 @@ if (!checked.isValid) {
 }
 ```
 
-Generated code imports `callspec/client` (browser-safe) and `runtyp` (for `schemas`). Install both in the app that compiles the generated file (`npm i callspec runtyp`). Codegen reads **`callspec.json`**, not OpenAPI.
+Generated code imports `callspec/client` (browser-safe) and [`runtyp`](https://github.com/logfoxai/runtyp) (for `schemas`). Install both in the app that compiles the generated file (`npm i callspec runtyp`). Codegen reads **`callspec.json`**, not OpenAPI.
 
 It generates whatever routes are in the document you hand it. To include `scope: 'private'` methods, point it at a mount (or file) emitted with `includePrivate: true` &mdash; typically your dev/stage server. See [Auth and scope](./api-reference/auth-and-scope.md).
 
