@@ -330,7 +330,7 @@ test('generateClientSource: empty input is optional and void output is undefined
 
 });
 
-test('generateClientSource: visibility all emits methods for scope private routes', (assert) => {
+test('generateClientSource: includePrivate emits methods for scope private routes', (assert) => {
 
     const routes = {
         ping: route({
@@ -354,7 +354,7 @@ test('generateClientSource: visibility all emits methods for scope private route
         emitCallspec(routes, {title: 'API', version: '1.0.0'}),
     );
     const allClient = generateClientSource(
-        emitCallspec(routes, {title: 'API', version: '1.0.0', visibility: 'all'}),
+        emitCallspec(routes, {title: 'API', version: '1.0.0', includePrivate: true}),
     );
 
     assert.equal(publicClient.includes('async purgeCache('), false);

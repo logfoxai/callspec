@@ -1,6 +1,6 @@
 import {toJsonSchema, type Pred} from 'runtyp';
 import type {RoutesMap} from './types';
-import {exportedRoutes, type ExportVisibility} from './routeVisibility';
+import {exportedRoutes, resolveIncludePrivate, type IncludePrivateOptions} from './routeVisibility';
 import {joinRoutePath} from './metaDefaults';
 import {
     CALLSPEC_DOCUMENT_VERSION,
@@ -14,15 +14,13 @@ import {isMultipartRoute} from './file';
 import {inputJsonSchema} from './fileSchema';
 import {predToJsonSchema} from './routeDefaults';
 
-export type EmitCallspecOptions = {
+export type EmitCallspecOptions = IncludePrivateOptions & {
     title: string
     version: string
     basePath?: string
     description?: string
     /** Named runtyp preds for consumer codegen (filters, domain objects, shared slices). */
     exports?: Record<string, Pred<any>>
-    /** Default `public` — omit `scope: 'private'`. `all` includes them on this document. */
-    visibility?: ExportVisibility
 };
 
 export function emitCallspec(
@@ -31,7 +29,7 @@ export function emitCallspec(
 ): CallspecDocument {
 
     const basePath = options.basePath ?? '';
-    const sortedNames = Object.keys(exportedRoutes(routes, options.visibility))
+    const sortedNames = Object.keys(exportedRoutes(routes, resolveIncludePrivate(options, 'emitCallspec')))
         .sort((a, b) => a.localeCompare(b));
     const documentRoutes: Record<string, CallspecDocumentRoute> = {};
 

@@ -48,7 +48,7 @@ Do this in order:
 
 Constraints:
 - Don't invent REST CRUD wrappers — Callspec is RPC methods (getProductById, …)
-- scope: 'private' is documented when mountSpec visibility is 'all'; it does not skip auth
+- scope: 'private' is documented when mountSpec includePrivate is true; it does not skip auth
 - Builtin error codes are reserved — only register domain codes
 - Prefer small PRs: pilot one route end-to-end before bulk migration
 

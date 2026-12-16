@@ -15,7 +15,7 @@ export const getProductById = route({
 
 The tool name defaults to the route key. Override it or pass MCP annotations with the object form &mdash; see [`route` § MCP](./api-reference/route.md#mcp).
 
-When **any** route has `mcp` set, `mountSpec` serves MCP at **`{mount}/mcp`** (override with `mcpPath`). By default only `scope: 'public'` routes appear in `tools/list`. Private MCP tools are listed when this mount uses `visibility: 'all'`. HTTP still works either way.
+When **any** route has `mcp` set, `mountSpec` serves MCP at **`{mount}/mcp`** (override with `mcpPath`). By default only `scope: 'public'` routes appear in `tools/list`. Private MCP tools are listed when this mount uses `includePrivate: true`. HTTP still works either way.
 
 ## Connect a client
 
@@ -41,7 +41,7 @@ spec({
 
 | | |
 |--|--|
-| Tools | One MCP tool per `mcp: true` route that this mount’s `visibility` includes (`scope: 'public'`, or private when `visibility` is `'all'`) |
+| Tools | One MCP tool per `mcp: true` route. Private routes are included only when the mount sets `includePrivate: true` |
 | Input / output | Same preds as the RPC method |
 | Errors | Same codes as HTTP / the generated SDK (`NOT_FOUND`, domain errors, …) |
 | Auth | Per-route `auth` &mdash; bearer tools reject missing/invalid tokens like private HTTP |

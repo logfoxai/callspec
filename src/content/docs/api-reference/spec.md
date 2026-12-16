@@ -19,7 +19,7 @@ Throws at load time if any route uses `auth: 'bearer'` and `authenticate` is mis
 
 Keys become **RPC method names** &mdash; `routes: { getProductById }` is called as `POST /v1/getProductById` (plus your Express mount prefix). Values must come from `route({ …, handler })`, not bare preds.
 
-By default only `scope: 'public'` routes appear in `callspec.json`, OpenAPI, SDK codegen, and MCP `tools/list`. Private routes still run on the server. Pass `visibility: 'all'` on `mountSpec` (or `emitCallspec`) to document them on that mount. See [Auth and scope](./auth-and-scope.md).
+By default only `scope: 'public'` routes appear in `callspec.json`, OpenAPI, SDK codegen, and MCP `tools/list`. Private routes still run on the server. Pass `includePrivate: true` on `mountSpec` (or `emitCallspec`) to document them on that mount. See [Auth and scope](./auth-and-scope.md).
 
 ## Spec meta
 

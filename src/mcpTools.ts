@@ -1,5 +1,5 @@
 import type {RouteDef, RoutesMap} from './types';
-import {exportedRoutes, type ExportVisibility} from './routeVisibility';
+import {exportedRoutes} from './routeVisibility';
 import {predToJsonSchema} from './routeDefaults';
 
 export function isMcpEnabled(route: RouteDef<any, any, any>): boolean {
@@ -43,10 +43,10 @@ export type McpToolListEntry = {
 
 export function listMcpTools(
     routes: RoutesMap<any>,
-    visibility: ExportVisibility = 'public',
+    includePrivate = false,
 ): McpToolListEntry[] {
 
-    return Object.entries(exportedRoutes(routes, visibility))
+    return Object.entries(exportedRoutes(routes, includePrivate))
         .filter(([, route]) => isMcpEnabled(route))
         .map(([key, route]) => {
 

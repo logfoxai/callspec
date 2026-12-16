@@ -8,7 +8,7 @@ mountSpec(router, spec, options?: MountSpecOptions)
 |--------|---------|-------------|
 | `basePath` | `''` | Prefix for RPC paths and for paths baked into emitted documents |
 | `docs` | `true` | Pass `false` to disable `/docs`, `/callspec.json`, and `/openapi.json` at the mount root |
-| `visibility` | `'public'` | `'public'` &mdash; public-scope routes only. `'all'` &mdash; also document `scope: 'private'` routes on this mount (dev/stage). See [Auth and scope](./auth-and-scope.md). |
+| `includePrivate` | `false` | `true` also documents `scope: 'private'` routes on this mount (dev/stage). See [Auth and scope](./auth-and-scope.md). |
 | `docsPath` | `'/docs'` | Docs UI path on this router (`callspec.json` and `openapi.json` paths are fixed) |
 | `mcpPath` | `'/mcp'` | MCP HTTP endpoint on this router |
 | `logging` | `true` | jsout-express request log on this router + jsout error log on unhandled throws; pass `false` in tests |
@@ -23,11 +23,11 @@ mountSpec(router, spec, {docsPath: '/explorer'});
 // UI at /explorer — still loads ../callspec.json relative to that path
 ```
 
-Document private routes on this same `/docs` with `visibility: 'all'`:
+Document private routes on this same `/docs` with `includePrivate: true`:
 
 ```typescript
 mountSpec(router, spec, {
-    visibility: process.env.NODE_ENV === 'production' ? 'public' : 'all',
+    includePrivate: process.env.NODE_ENV !== 'production',
 });
 ```
 

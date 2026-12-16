@@ -1200,10 +1200,10 @@ test('integration: default meta title and version when omitted', async (assert) 
 
 });
 
-test('integration: visibility public omits private routes from contracts; all includes them', async (assert) => {
+test('integration: private routes omitted from contracts unless includePrivate', async (assert) => {
 
-    const visibilitySpec = spec({
-        meta: {title: 'Visibility API', version: '1.0.0'},
+    const scopeSpec = spec({
+        meta: {title: 'Scope API', version: '1.0.0'},
         routes: {
             ping: route({
                 input: p.object({}),
@@ -1225,7 +1225,7 @@ test('integration: visibility public omits private routes from contracts; all in
         },
     });
 
-    async function listenWithVisibility(visibility?: 'public' | 'all'): Promise<{
+    async function listenWithScope(includePrivate?: boolean): Promise<{
         origin: string
         server: http.Server
     }> {
@@ -1233,7 +1233,7 @@ test('integration: visibility public omits private routes from contracts; all in
         const app = express();
         const router = express.Router();
 
-        mountSpec(router, visibilitySpec, {logging: false, visibility});
+        mountSpec(router, scopeSpec, {logging: false, includePrivate});
         app.use(router);
 
         const server = http.createServer(app);
@@ -1248,7 +1248,7 @@ test('integration: visibility public omits private routes from contracts; all in
 
     }
 
-    const publicMount = await listenWithVisibility();
+    const publicMount = await listenWithScope();
 
     try {
 
@@ -1272,7 +1272,7 @@ test('integration: visibility public omits private routes from contracts; all in
 
     }
 
-    const allMount = await listenWithVisibility('all');
+    const allMount = await listenWithScope(true);
 
     try {
 

@@ -17,7 +17,7 @@ import {emitCallspec} from './emitCallspec';
 import {isMultipartRoute, multipartLimits, routeFileFields} from './file';
 import {parseMultipart} from './parseMultipart';
 import {listMcpTools} from './mcpTools';
-import type {ExportVisibility} from './routeVisibility';
+import {resolveIncludePrivate, type IncludePrivateOptions} from './routeVisibility';
 import {mountMcp} from './mountMcp';
 import {emitOpenApi} from './openapi';
 import {resolveRouteContext} from './resolveRouteContext';
@@ -36,18 +36,13 @@ import {mountCallspecUi} from './callspec-ui/mountCallspecUi';
 import {defaultLogCall, type OnCall} from './callObservability';
 import {defaultLogUnhandledError, logRequest} from './mountSpecLogging';
 
-export type MountSpecOptions = {
+export type MountSpecOptions = IncludePrivateOptions & {
     basePath?: string
     /**
      * Default true — serves `/docs`, `/callspec.json`, and `/openapi.json` at the mount root.
      * Pass `false` to disable all docs/spec surfaces.
      */
     docs?: boolean
-    /**
-     * Which routes appear on `/docs`, `/callspec.json`, `/openapi.json`, and MCP `tools/list`.
-     * Default `public`. Pass `all` in dev/stage so `scope: 'private'` routes are documented on this mount.
-     */
-    visibility?: ExportVisibility
     /** Docs UI mount path on this router. Default `/docs`. `callspec.json` and `openapi.json` stay fixed. */
     docsPath?: string
     /** MCP HTTP path on this router. Default `/mcp`. */
@@ -120,14 +115,14 @@ export function mountSpec<Ctx>(
     router.use(express.json());
     router.use(handleJsonParseError);
 
-    const visibility = options.visibility ?? 'public';
+    const includePrivate = resolveIncludePrivate(options, 'mountSpec');
     const emitOptions = {
         title: resolvedMeta.title,
         version: resolvedMeta.version,
         basePath,
         description: resolvedMeta.intro,
         exports,
-        visibility,
+        includePrivate,
     };
 
     if (docsEnabled) {
@@ -145,7 +140,7 @@ export function mountSpec<Ctx>(
                 version: resolvedMeta.version,
                 basePath,
                 description: resolvedMeta.intro,
-                visibility,
+                includePrivate,
             }));
 
         });
@@ -239,7 +234,7 @@ export function mountSpec<Ctx>(
 
     }
 
-    if (listMcpTools(routes, visibility).length > 0) {
+    if (listMcpTools(routes, includePrivate).length > 0) {
 
         const onCall = options.onCall ?? (loggingEnabled ? defaultLogCall : undefined);
 
@@ -251,7 +246,7 @@ export function mountSpec<Ctx>(
             },
             instructions: resolvedMeta.mcpInstructions,
             onCall,
-            visibility,
+            includePrivate,
         });
 
     }
