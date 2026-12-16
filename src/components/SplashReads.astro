@@ -6,6 +6,11 @@ import SplashIcon from './SplashIcon.astro';
 
 const reads = [
 	{
+		href: 'https://leehanchung.github.io/blogs/2025/05/17/mcp-is-not-rest-api/',
+		label: 'MCP is not a REST API',
+		blurb: 'Agents need tools and typed failures, not another CRUD surface.',
+	},
+	{
 		href: 'https://neilmadden.blog/2023/11/02/a-controversial-opinion-about-rest-api-design/',
 		label: 'A controversial opinion about REST API design',
 		blurb: 'Stop obsessing over plural nouns and path hierarchies.',
@@ -15,11 +20,6 @@ const reads = [
 		label: 'REST vs. RPC',
 		blurb: 'Resources vs procedures — pick the style that matches the problem.',
 	},
-	{
-		href: 'https://leehanchung.github.io/blogs/2025/05/17/mcp-is-not-rest-api/',
-		label: 'MCP is not a REST API',
-		blurb: 'Agents need tools and typed failures, not another CRUD surface.',
-	},
 ] as const;
 ---
 
@@ -27,7 +27,7 @@ const reads = [
 	<header class="splash-reads__intro">
 		<h2 id="splash-reads-title" class="splash-reads__title">Philosophy</h2>
 		<p class="splash-reads__lede">
-			Same ergonomics for agents and humans: one contract, named methods, typed errors.
+			Ergonomics for agents and humans, each on their own terms: one contract, named methods, typed errors.
 		</p>
 	</header>
 	<ul class="splash-reads__list">
