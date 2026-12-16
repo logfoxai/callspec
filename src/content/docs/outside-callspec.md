@@ -28,7 +28,7 @@ app.use((req, res, next) => {
 | `sendRouteFailureResponse(res, failure)` | You have `res` and a `RouteFailure` |
 | `formatRouteFailureBody(failure)` | Same JSON without `res` |
 | `isRouteFailure(value)` | Narrow a helper return or `next(err)` |
-| `logRequest` | Same jsout-express request log on another router |
+| `logRequest` | Same [jsout-express](https://github.com/mhweiner/jsout-express) request log on another router |
 
 Call `sendRouteFailureResponse` in the middleware that decided the failure. An app `errorHandler` can catch `RouteFailure` values that were passed to `next`:
 

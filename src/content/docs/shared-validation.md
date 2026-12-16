@@ -1,6 +1,6 @@
 # Shared validation
 
-Routes declare wire validation once. Codegen gives the frontend the same **types** and a **`schemas`** map of **named runtyp preds** so forms and RPC stay in sync.
+Routes declare wire validation once. Codegen gives the frontend the same **types** and a **`schemas`** map of **named [runtyp](https://github.com/logfoxai/runtyp) preds** so forms and RPC stay in sync.
 
 | What | Where | Who uses it |
 |------|-------|-------------|

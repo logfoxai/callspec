@@ -20,7 +20,7 @@ All three are on by default (`logging: true`). Here is what one RPC success, one
 
 ## Level and format
 
-jsout reads two environment variables:
+[jsout](https://github.com/mhweiner/jsout) reads two environment variables:
 
 | Variable | Values | Default |
 |----------|--------|---------|
@@ -68,7 +68,7 @@ Each MCP `tools/call` emits one call event, so you can meter agent usage by tool
 | `outcome` | `'ok'` or `'error'` |
 | `code` | Builtin or domain code when `outcome` is `'error'`, or `TOOL_NOT_FOUND` / `TOOL_NAME_MISSING` / `TOOL_NOT_EXPOSED` |
 
-By default each event is a jsout `info` line with `message: "call"`. Pass `onCall` to send events somewhere else:
+By default each event is a [jsout](https://github.com/mhweiner/jsout) `info` line with `message: "call"`. Pass `onCall` to send events somewhere else:
 
 ```typescript
 import {mountSpec, type CallEvent} from 'callspec';

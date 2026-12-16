@@ -93,4 +93,4 @@ Colocate tests with routes, or use a `__tests__/` folder &mdash; Callspec does n
 npx kizu -f 'src/**/*.spec.ts'
 ```
 
-Add kizu to devDependencies and wire a `"test"` script in your app &mdash; callspec itself uses `c8 kizu -f 'src/**/*.spec.ts'` for coverage.
+Add [kizu](https://github.com/mhweiner/kizu) to devDependencies and wire a `"test"` script in your app &mdash; callspec itself uses `c8 kizu -f 'src/**/*.spec.ts'` for coverage.
