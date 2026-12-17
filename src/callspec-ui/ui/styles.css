@@ -392,16 +392,16 @@ html, body {
 }
 
 .header-contract-btn--callspec .header-contract-btn__icon {
-    /* Ink mark — never host --accent (Chirp teal would tint the hex). */
+    /* Ink mark — never host --accent (Chirp teal would tint the mark). */
     color: var(--docs-callspec-mark);
 }
 
-.header-contract-btn__icon .cs-eq {
-    fill: var(--docs-header-bg);
+.header-contract-btn__icon .cs-arrow {
+    stroke: var(--docs-header-bg);
 }
 
-.header-contracts--drawer .header-contract-btn__icon .cs-eq {
-    fill: var(--docs-sidebar);
+.header-contracts--drawer .header-contract-btn__icon .cs-arrow {
+    stroke: var(--docs-sidebar);
 }
 
 .header-contract-btn--openapi .header-contract-btn__icon {
@@ -2014,8 +2014,8 @@ body > .footer {
     pointer-events: none;
 }
 
-.top-header .brand-mark-callspec .cs-eq {
-    fill: var(--docs-header-bg);
+.top-header .brand-mark-callspec .cs-arrow {
+    stroke: var(--docs-header-bg);
 }
 
 .top-mark {

@@ -2,36 +2,31 @@ import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {test} from 'kizu';
-import {CALLSPEC_EQ_BARS, callspecMarkPathD} from './icons';
+import {CALLSPEC_ARROW_LEFT_PATH, CALLSPEC_ARROW_RIGHT_PATH, CALLSPEC_WORDMARK_PATH} from './icons';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
-test('callspec mark equals match the header lockup cutout, not the wider shipped holes', (assert) => {
+test('explorer marks use the brand lockup tile, arrows, and wordmark', (assert) => {
 
-    const icon = callspecMarkPathD();
-    const lockup = readFileSync(path.join(root, 'src/callspec-ui/ui/callspecLockup.ts'), 'utf8');
+    const arrows = CALLSPEC_ARROW_RIGHT_PATH + CALLSPEC_ARROW_LEFT_PATH;
+    const tile = '<rect x="4" y="4" width="56" height="56" rx="14"';
     const config = readFileSync(path.join(root, 'astro.config.mjs'), 'utf8');
-    const markLight = readFileSync(path.join(root, 'assets/mark-light.svg'), 'utf8');
-    const markDark = readFileSync(path.join(root, 'assets/mark-dark.svg'), 'utf8');
-    const lockupLight = readFileSync(path.join(root, 'assets/callspec-lockup-light.svg'), 'utf8');
-    const lockupDark = readFileSync(path.join(root, 'assets/callspec-lockup-dark.svg'), 'utf8');
 
     assert.equal(config.includes("name: 'callspec'"), true);
     assert.equal(config.includes('SiteTitle:'), false);
-    assert.equal(lockup.includes('CALLSPEC_EQ_BARS'), true);
-    assert.equal(lockup.includes('CALLSPEC_HEX_PATH'), true);
-    assert.equal(lockup.includes('cs-lockup'), true);
-    assert.equal(CALLSPEC_EQ_BARS, [
-        {x: 19, y: 24, width: 26, height: 6, rx: 3},
-        {x: 19, y: 34, width: 26, height: 6, rx: 3},
-    ]);
 
-    // Header bars are 26×6 at x=19. The old evenodd path used 32-wide pills (x=16).
-    assert.equal(icon.includes('M22 24H42A3 3 0 0 1 42 30H22A3 3 0 0 1 22 24Z'), true);
-    assert.equal(icon.includes('M19.00 24.00H45.00'), false);
-    assert.equal(markLight.includes('M22 24H42A3 3 0 0 1 42 30H22A3 3 0 0 1 22 24Z'), true);
-    assert.equal(markDark.includes('M22 24H42A3 3 0 0 1 42 30H22A3 3 0 0 1 22 24Z'), true);
-    assert.equal(lockupLight.includes('M16 24H46'), true);
-    assert.equal(lockupDark.includes('M16 24H46'), true);
+    for (const name of ['callspec-lockup-light.svg', 'callspec-lockup-dark.svg']) {
+        const lockup = readFileSync(path.join(root, 'assets', name), 'utf8');
+        assert.equal(lockup.includes(arrows), true);
+        assert.equal(lockup.includes(tile), true);
+        const wordmarkGroup = lockup.slice(lockup.indexOf('<g transform="translate(41.348 34.500)"'));
+        assert.equal(wordmarkGroup.includes(`d="${CALLSPEC_WORDMARK_PATH}"`), true);
+    }
+
+    for (const name of ['mark-light.svg', 'mark-dark.svg']) {
+        const mark = readFileSync(path.join(root, 'assets', name), 'utf8');
+        assert.equal(mark.includes(arrows), true);
+        assert.equal(mark.includes(tile), true);
+    }
 
 });

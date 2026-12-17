@@ -1,4 +1,10 @@
-import {CALLSPEC_EQ_BARS, CALLSPEC_HEX_PATH} from './icons';
+import {
+    CALLSPEC_ARROW_LEFT_PATH,
+    CALLSPEC_ARROW_RIGHT_PATH,
+    CALLSPEC_ARROW_STROKE_WIDTH,
+    CALLSPEC_TILE,
+    CALLSPEC_WORDMARK_PATH,
+} from './icons';
 
 function escapeAttr(value: string): string {
 
@@ -9,68 +15,53 @@ function escapeAttr(value: string): string {
 
 }
 
-function eqBarRects(fill: string): string {
+function arrowPath(cls: string, d: string): string {
 
-    return CALLSPEC_EQ_BARS.map((bar) => {
-        const cls = bar.y === 24 ? 'cs-eq cs-eq--top' : 'cs-eq cs-eq--bottom';
-        return `<rect class="${cls}" x="${bar.x}" y="${bar.y}" width="${bar.width}" height="${bar.height}" rx="${bar.rx}" fill="${fill}"></rect>`;
-    }).join('');
+    return `<path class="cs-arrow ${cls}" d="${d}" fill="none" stroke-width="${CALLSPEC_ARROW_STROKE_WIDTH}" stroke-linecap="round" stroke-linejoin="round"></path>`;
 
 }
 
-/** Masked hex mark — docs header/footer (no `<base href>`). */
-export function renderCallspecLockupMark(maskId: string): string {
+/** Tile plus arrows painted in the page color. `<base href="/demo/">` breaks `url(#mask)`. */
+function markShapes(): string {
+
+    const {x, y, width, height, rx} = CALLSPEC_TILE;
 
     return [
-        '<svg class="cs-lockup__mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">',
-        '<defs>',
-        `<mask id="${escapeAttr(maskId)}">`,
-        '<rect x="0" y="0" width="64" height="64" fill="white"></rect>',
-        eqBarRects('black'),
-        '</mask>',
-        '</defs>',
-        `<path class="cs-hex" d="${CALLSPEC_HEX_PATH}" fill="currentColor" mask="url(#${escapeAttr(maskId)})"></path>`,
-        '</svg>',
+        `<rect class="cs-tile" x="${x}" y="${y}" width="${width}" height="${height}" rx="${rx}" fill="currentColor"></rect>`,
+        arrowPath('cs-arrow--right', CALLSPEC_ARROW_RIGHT_PATH),
+        arrowPath('cs-arrow--left', CALLSPEC_ARROW_LEFT_PATH),
     ].join('');
 
 }
 
-/** Overlay bars — explorer. `<base href="/demo/">` breaks `url(#mask)`. */
+/** Standalone mark — explorer header, home, and callspec.json button. */
 export function renderCallspecLockupMarkOverlay(): string {
 
-    return [
-        '<svg class="cs-lockup__mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">',
-        `<path class="cs-hex" d="${CALLSPEC_HEX_PATH}" fill="currentColor"></path>`,
-        eqBarRects('currentColor'),
-        '</svg>',
-    ].join('');
+    return `<svg class="cs-lockup__mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${markShapes()}</svg>`;
 
 }
 
 export type CallspecLockupOptions = {
     href: string
-    maskId: string
-    holes?: 'mask' | 'overlay'
     className?: string
     extraHtml?: string
     attrs?: Record<string, string>
 };
 
-/** Mark + wordmark. Explorer powered-by uses this. Docs header and footer use the lockup SVG. */
+/** Mark + wordmark laid out like assets/callspec-lockup-*.svg, cropped to the tile height. */
 export function renderCallspecLockup(options: CallspecLockupOptions): string {
 
     const className = ['cs-lockup', options.className].filter(Boolean).join(' ');
     const extraAttrs = Object.entries(options.attrs ?? {})
         .map(([key, value]) => ` ${escapeAttr(key)}="${escapeAttr(value)}"`)
         .join('');
-    const holesAttr = options.holes === 'overlay' ? ' data-holes="overlay"' : '';
 
     return [
-        `<a href="${escapeAttr(options.href)}" class="${className}" translate="no"${holesAttr}${extraAttrs}>`,
-        options.holes === 'overlay'
-            ? renderCallspecLockupMarkOverlay()
-            : renderCallspecLockupMark(options.maskId),
-        '<span class="cs-lockup__word" aria-hidden="true">callspec</span>',
+        `<a href="${escapeAttr(options.href)}" class="${className}" translate="no"${extraAttrs}>`,
+        '<svg class="cs-lockup__svg" viewBox="2 12 141.23 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">',
+        `<g class="cs-lockup__glyph" transform="translate(-0.286 9.714) scale(0.57143)">${markShapes()}</g>`,
+        `<path class="cs-lockup__word" transform="translate(41.348 34.5)" d="${CALLSPEC_WORDMARK_PATH}"></path>`,
+        '</svg>',
         options.extraHtml ?? '',
         '</a>',
     ].join('');

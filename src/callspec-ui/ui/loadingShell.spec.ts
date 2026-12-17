@@ -2,28 +2,22 @@ import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {test} from 'kizu';
-import {CALLSPEC_EQ_BARS, CALLSPEC_HEX_PATH} from './icons';
+import {CALLSPEC_ARROW_LEFT_PATH, CALLSPEC_ARROW_RIGHT_PATH, CALLSPEC_WORDMARK_PATH} from './icons';
 import {injectChirpDemoBoot, LOADING_BOOT_STYLE, renderLoadingAppHtml, THEME_BOOT_SCRIPT} from './loadingShell.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
-test('loading shell types the equals bars like the docs lockup hover', (assert) => {
+test('loading shell shows the brand lockup with animated arrows', (assert) => {
 
     const html = renderLoadingAppHtml();
 
     assert.equal(html.includes('id="app" class="loading"'), true);
     assert.equal(html.includes('class="cs-boot"'), true);
     assert.equal(html.includes('role="status"'), true);
-    assert.equal(html.includes(CALLSPEC_HEX_PATH), true);
-    assert.equal(html.includes('cs-lockup__word'), true);
-    assert.equal(html.includes('>callspec<'), true);
-    assert.equal(html.includes('cs-eq--top'), true);
-    assert.equal(html.includes('cs-eq--bottom'), true);
-    assert.equal(html.includes('fill-rule="evenodd"'), false);
+    assert.equal(html.includes(`d="${CALLSPEC_ARROW_RIGHT_PATH}"`), true);
+    assert.equal(html.includes(`d="${CALLSPEC_ARROW_LEFT_PATH}"`), true);
+    assert.equal(html.includes(`d="${CALLSPEC_WORDMARK_PATH}"`), true);
     assert.equal(html.includes('mask='), false);
-    for (const bar of CALLSPEC_EQ_BARS) {
-        assert.equal(html.includes(`x="${bar.x}" y="${bar.y}" width="${bar.width}" height="${bar.height}" rx="${bar.rx}"`), true);
-    }
     assert.equal(html.includes('Loading Docs...'), true);
     assert.equal(html.includes('Loading…'), false);
     assert.equal(LOADING_BOOT_STYLE.includes('--cs-primary-bg'), false);
@@ -31,11 +25,6 @@ test('loading shell types the equals bars like the docs lockup hover', (assert) 
     assert.equal(LOADING_BOOT_STYLE.includes('cs-boot-dots'), false);
     assert.equal(LOADING_BOOT_STYLE.includes('cs-boot-breathe'), false);
     assert.equal(LOADING_BOOT_STYLE.includes('cs-boot-enter'), true);
-    assert.equal(LOADING_BOOT_STYLE.includes('cs-eq-type'), false);
-    assert.equal(LOADING_BOOT_STYLE.includes('cs-boot-eq'), true);
-    assert.equal(LOADING_BOOT_STYLE.includes('1.8s cubic-bezier(0.22, 0.7, 0.24, 1)'), true);
-    assert.equal(LOADING_BOOT_STYLE.includes('0.45s'), true);
-    assert.equal(LOADING_BOOT_STYLE.includes('0.34s'), false);
     assert.equal(LOADING_BOOT_STYLE.includes('prefers-reduced-motion'), true);
     assert.equal(LOADING_BOOT_STYLE.includes("background: hsl(228, 22%, 6%)"), true);
     assert.equal(LOADING_BOOT_STYLE.includes("html[data-theme='light']"), true);

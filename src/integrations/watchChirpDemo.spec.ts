@@ -120,7 +120,7 @@ test('renderChirpDemoDevHtml: Vite module entry, not the baked IIFE', (assert) =
     assert.equal(html.includes('Chirp API v2 - Callspec'), true);
     assert.equal(html.includes('./brand/birb-icon-square.svg'), true);
     assert.equal(html.includes('starlight-theme'), true);
-    assert.equal(html.includes('cs-boot-eq'), true);
+    assert.equal(html.includes('cs-boot-arrow-right'), true);
     assert.equal(html.includes("t='dark'"), true);
     assert.equal(html.includes('app.abc12345.js'), false);
     assert.equal(html.includes('style.abc12345.css'), false);
