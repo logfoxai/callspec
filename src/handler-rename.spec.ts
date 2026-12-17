@@ -33,19 +33,19 @@ test('public API and docs use handler naming', (assert) => {
 	assert.equal(existsSync(path.join(root, 'src/routeHandler.ts')), true);
 	assert.equal(existsSync(path.join(root, 'src/routeResolver.ts')), false);
 	assert.equal(
-		existsSync(path.join(root, 'src/content/docs/api-reference/route.md')),
+		existsSync(path.join(root, 'site/src/content/docs/api-reference/route.md')),
 		true,
 	);
 	assert.equal(
-		existsSync(path.join(root, 'src/content/docs/api-reference/handlers.md')),
+		existsSync(path.join(root, 'site/src/content/docs/api-reference/handlers.md')),
 		false,
 	);
 	assert.equal(
-		existsSync(path.join(root, 'src/content/docs/api-reference/resolvers.md')),
+		existsSync(path.join(root, 'site/src/content/docs/api-reference/resolvers.md')),
 		false,
 	);
 
-	const astro = readFileSync(path.join(root, 'astro.config.mjs'), 'utf8');
+	const astro = readFileSync(path.join(root, 'site/astro.config.mjs'), 'utf8');
 	assert.equal(astro.includes('api-reference/resolvers'), false);
 	assert.equal(astro.includes('api-reference/route'), true);
 });

@@ -10,7 +10,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 test('renderCallspecLockup is the only lockup markup — docs + explorer', (assert) => {
 
     const html = renderCallspecLockup({href: '/'});
-    const config = readFileSync(path.join(root, 'astro.config.mjs'), 'utf8');
+    const config = readFileSync(path.join(root, 'site/astro.config.mjs'), 'utf8');
     const chrome = readFileSync(path.join(root, 'src/callspec-ui/ui/docsChrome.ts'), 'utf8');
     const powered = readFileSync(path.join(root, 'src/callspec-ui/ui/poweredByFooter.ts'), 'utf8');
     const shell = readFileSync(path.join(root, 'scripts/build-ui.mjs'), 'utf8');

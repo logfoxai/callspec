@@ -1,5 +1,13 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
+  "astro": {
+    "config": ["site/astro.config.mjs"],
+    "entry": [
+      "site/src/content.config.ts",
+      "site/src/pages/**/*.{astro,mdx,js,ts}",
+      "site/src/content/**/*.mdx"
+    ]
+  },
   "ignoreBinaries": [
     "report"
   ],
@@ -10,22 +18,26 @@
   ],
   "ignoreIssues": {
     "src/defineErrors.ts": ["types"],
-    "src/splashHeroTypes.ts": ["types", "exports"],
-    "src/components/splashCtaIcons.ts": ["exports"],
-    "src/components/splashHeadlineTape.ts": ["exports"],
+    "site/src/splashHeroTypes.ts": ["types", "exports"],
+    "site/src/components/splashCtaIcons.ts": ["exports"],
+    "site/src/components/splashHeadlineTape.ts": ["exports"],
     "src/callspec-ui/ui/explorerFontsLib.ts": ["files"],
     "src/callspec-ui/ui/loadingShell.ts": ["files"],
-    "src/integrations/devServerNoise.ts": ["files"]
+    "site/src/integrations/devServerNoise.ts": ["files"]
   },
   "entry": [
     "src/callspec-ui/ui/main.ts",
     "src/demo/chirpDemoApi.ts",
     "src/**/*.spec.ts",
     "src/typecheck/**/*.ts",
-    "scripts/*.{mjs,cjs,js}"
+    "scripts/*.{mjs,cjs,js}",
+    "site/src/**/*.spec.ts",
+    "site/scripts/*.{mjs,cjs,js}"
   ],
   "project": [
     "src/**/*.{ts,js}",
-    "scripts/**/*.{mjs,cjs,js}"
+    "scripts/**/*.{mjs,cjs,js}",
+    "site/src/**/*.{ts,js}",
+    "site/scripts/**/*.{mjs,cjs,js}"
   ]
 }

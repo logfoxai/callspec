@@ -1,12 +1,15 @@
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import {injectChirpDemoBoot, renderLoadingAppHtml} from '../callspec-ui/ui/loadingShell.mjs';
+import {fileURLToPath} from 'node:url';
+import {injectChirpDemoBoot, renderLoadingAppHtml} from '../../../src/callspec-ui/ui/loadingShell.mjs';
 
-/** Vite-served explorer entry — HMR via `import './styles.css'` in main.ts. */
-export const CHIRP_DEMO_DEV_ENTRY = '/src/callspec-ui/ui/main.ts';
+const UI_ENTRY = fileURLToPath(new URL('../../../src/callspec-ui/ui/main.ts', import.meta.url));
 
-/** Spec / brand only. UI sources are in Vite's module graph. */
+/** Vite-served explorer entry — HMR via `import './styles.css'` in main.ts. Lives outside the site root, so `/@fs/`. */
+export const CHIRP_DEMO_DEV_ENTRY = `/@fs/${UI_ENTRY.replaceAll('\\', '/').replace(/^\//, '')}`;
+
+/** Spec / brand only, relative to the repo root. UI sources are in Vite's module graph. */
 export const EXPLORER_WATCH_PATHS = [
     'src/demo',
     'assets/chirp',
@@ -40,7 +43,7 @@ const FAVICON_RE = /<link rel="icon"[^>]*>/;
 export function classifyExplorerChange(rel) {
     const normalized = rel.replaceAll('\\', '/');
 
-    if (normalized === 'assets/demo' || normalized.startsWith('assets/demo/')) {
+    if (normalized === 'site/assets/demo' || normalized.startsWith('site/assets/demo/')) {
         return null;
     }
 
@@ -91,7 +94,7 @@ export function explorerRebuildCommands(plan) {
     }
 
     if (plan.bake) {
-        commands.push(['node', ['scripts/build-chirp-static-demo.cjs']]);
+        commands.push(['node', ['site/scripts/build-chirp-static-demo.cjs']]);
     }
 
     return commands;
@@ -213,8 +216,8 @@ export function watchChirpDemoPlugin() {
             },
         },
         configureServer(server) {
-            const root = server.config.root;
-            const bakedIndex = path.join(root, 'assets', 'demo', 'index.html');
+            const root = path.resolve(server.config.root, '..');
+            const bakedIndex = path.join(server.config.publicDir, 'demo', 'index.html');
             const pending = new Set();
             let timer = undefined;
             let running = false;

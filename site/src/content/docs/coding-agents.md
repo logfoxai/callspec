@@ -4,11 +4,11 @@ Copy-paste prompts for Cursor, Claude Code, Copilot, and similar tools &mdash; s
 
 ## Docs prose
 
-In `src/content/docs/`, write em dashes as `&mdash;` in prose (not the Unicode `—` character). Starlight and GitHub decode it on render; it keeps agents from copying literal em dashes into new edits. Leave dashes inside fenced code blocks and string literals as-is.
+In `site/src/content/docs/`, write em dashes as `&mdash;` in prose (not the Unicode `—` character). Starlight and GitHub decode it on render; it keeps agents from copying literal em dashes into new edits. Leave dashes inside fenced code blocks and string literals as-is.
 
 ## Callspec skill
 
-[`skills/callspec/SKILL.md`](../../../skills/callspec/SKILL.md) (also in the npm package under `skills/`)
+[`skills/callspec/SKILL.md`](../../../../skills/callspec/SKILL.md) (also in the npm package under `skills/`)
 
 **Cursor:** save as `.cursor/skills/callspec/SKILL.md` (or symlink that path to `node_modules/callspec/skills/callspec/SKILL.md` / this repo).
 
@@ -23,7 +23,7 @@ Follow the Callspec skill.
 
 Task: <what you want changed — e.g. add a route, fix error handling, regenerate the SDK>
 
-Read guides under src/content/docs/ in this repo (index: README.md Contents) — start with getting-started.md, server-layout.md, error-handling.md, sdk-generation.md. Prefer the checkout; if fetching from GitHub over HTTP, use raw.githubusercontent.com/logfoxai/callspec/main/ + path.
+Read guides under site/src/content/docs/ in this repo (index: README.md Contents) — start with getting-started.md, server-layout.md, error-handling.md, sdk-generation.md. Prefer the checkout; if fetching from GitHub over HTTP, use raw.githubusercontent.com/logfoxai/callspec/main/ + path.
 ```
 
 ## Prompt: migrate to Callspec
@@ -41,7 +41,7 @@ Goals:
 Do this in order:
 1. Install callspec, runtyp, and express.
 2. Follow server-layout.md: one route() per file with inline handler; shared preds in schemas/; spec.ts = spec() registry only.
-3. Convert each endpoint per route.md (see src/content/docs/api-reference/route.md in this repo).
+3. Convert each endpoint per route.md (see site/src/content/docs/api-reference/route.md in this repo).
 4. Register routes with spec({ meta, routes, authenticate?, exports? }) and mount with mountSpec(app, api, { basePath }).
 5. Generate the TypeScript client (live mount or optional pinned callspec.json); switch call sites to Result (result.ok / result.code).
 6. Remove parallel REST routers, ad-hoc status mapping, and duplicate client types once parity is proven.

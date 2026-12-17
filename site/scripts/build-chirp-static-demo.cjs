@@ -1,5 +1,5 @@
 /**
- * Bake a browseable Chirp Docs UI into assets/demo/ (Astro publicDir → /demo/).
+ * Bake a browseable Chirp Docs UI into site/assets/demo/ (Astro publicDir → /demo/).
  * Spec JSON is static; try-it / MCP need `npm run serve:chirp-demo` (banner explains).
  *
  * Runs `npm run build` when dist is missing (e.g. fresh clone before `astro:dev`).
@@ -9,11 +9,12 @@ const fs = require('fs');
 const path = require('path');
 const {pathToFileURL} = require('url');
 
-const root = path.resolve(__dirname, '..');
+const root = path.resolve(__dirname, '../..');
+const siteRoot = path.resolve(__dirname, '..');
 
 async function ensureDistBuilt() {
     const {distReadyForChirpDemo} = await import(
-        pathToFileURL(path.join(root, 'src', 'integrations', 'watchChirpDemo.mjs')).href
+        pathToFileURL(path.join(siteRoot, 'src', 'integrations', 'watchChirpDemo.mjs')).href
     );
 
     if (distReadyForChirpDemo(root)) {
@@ -35,17 +36,17 @@ async function ensureDistBuilt() {
 async function main() {
     await ensureDistBuilt();
 
-    const {api} = require('../dist/demo/chirpDemoApi');
-    const {emitCallspec} = require('../dist/emitCallspec');
-    const {emitOpenApi} = require('../dist/openapi');
-    const {exportCallspecUi} = require('../dist/callspec-ui/exportCallspecUi');
+    const {api} = require('../../dist/demo/chirpDemoApi');
+    const {emitCallspec} = require('../../dist/emitCallspec');
+    const {emitOpenApi} = require('../../dist/openapi');
+    const {exportCallspecUi} = require('../../dist/callspec-ui/exportCallspecUi');
     const {
         defaultAuthHint,
         metaBrandingFromCallspecMeta,
         resolveCallspecMeta,
-    } = require('../dist/metaDefaults');
+    } = require('../../dist/metaDefaults');
 
-    const outDir = path.join(root, 'assets', 'demo');
+    const outDir = path.join(siteRoot, 'assets', 'demo');
     const brandSrc = path.join(root, 'assets', 'chirp');
 
     if (fs.existsSync(outDir)) {

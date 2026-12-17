@@ -1,7 +1,7 @@
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-    {ignores: ['dist/**', 'docs-site/**', 'docs/.vitepress/**', '.astro/**', 'node_modules/**', 'src/dist/**', 'eslint.config.mjs', 'vite.config.mts', 'astro.config.mjs', 'scripts/**', 'src/callspec-ui/ui/**', 'src/content/**', 'src/styles/**', 'assets/**']},
+    {ignores: ['dist/**', 'docs/.vitepress/**', 'node_modules/**', 'src/dist/**', 'eslint.config.mjs', 'vite.config.mts', 'scripts/**', 'src/callspec-ui/ui/**', 'assets/**', 'site/docs-site/**', 'site/.astro/**', 'site/astro.config.mjs', 'site/scripts/**', 'site/src/content/**', 'site/assets/**']},
     ...tseslint.configs.recommended,
     {
         files: ['**/*.ts'],

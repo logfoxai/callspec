@@ -54,7 +54,7 @@ test('injectChirpDemoBoot: dark paint is the first thing in <head>', (assert) =>
 test('baked UI and astro:dev shells share renderLoadingAppHtml', (assert) => {
 
     const buildUi = readFileSync(path.join(root, 'scripts/build-ui.mjs'), 'utf8');
-    const hmr = readFileSync(path.join(root, 'src/integrations/watchChirpDemo.mjs'), 'utf8');
+    const hmr = readFileSync(path.join(root, 'site/src/integrations/watchChirpDemo.mjs'), 'utf8');
 
     assert.equal(buildUi.includes('injectChirpDemoBoot'), true);
     assert.equal(hmr.includes('injectChirpDemoBoot'), true);

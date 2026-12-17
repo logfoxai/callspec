@@ -30,11 +30,11 @@ On the frontend you call `api.searchPosts({…})` and get a **Result** back — 
 npm i callspec runtyp express
 ```
 
-[Getting started](src/content/docs/getting-started.md) walks through a route, `spec()`, `mountSpec()`, and the generated client. For a minimal one-file spike, see [Single-file server example](src/content/docs/single-file-server-example.md).
+[Getting started](site/src/content/docs/getting-started.md) walks through a route, `spec()`, `mountSpec()`, and the generated client. For a minimal one-file spike, see [Single-file server example](site/src/content/docs/single-file-server-example.md).
 
 ## Coding agents
 
-Optional — for Cursor, Claude Code, and similar tools: [`skills/callspec/SKILL.md`](skills/callspec/SKILL.md) (rules) and [copy-paste prompts](src/content/docs/coding-agents.md). The guides below are the source of truth for the API.
+Optional — for Cursor, Claude Code, and similar tools: [`skills/callspec/SKILL.md`](skills/callspec/SKILL.md) (rules) and [copy-paste prompts](site/src/content/docs/coding-agents.md). The guides below are the source of truth for the API.
 
 ## Contents
 
@@ -42,55 +42,55 @@ Same guides as [callspec.logfox.ai](https://callspec.logfox.ai). Links are repo-
 
 ### Introduction
 
-- [Single-file server example](src/content/docs/single-file-server-example.md)
-- [Getting started](src/content/docs/getting-started.md)
-- [Server layout](src/content/docs/server-layout.md)
-- [Unit testing](src/content/docs/unit-testing.md)
-- [Try the demo locally](src/content/docs/try-the-demo-locally.md)
+- [Single-file server example](site/src/content/docs/single-file-server-example.md)
+- [Getting started](site/src/content/docs/getting-started.md)
+- [Server layout](site/src/content/docs/server-layout.md)
+- [Unit testing](site/src/content/docs/unit-testing.md)
+- [Try the demo locally](site/src/content/docs/try-the-demo-locally.md)
 
 ### API reference
 
-- [`route`](src/content/docs/api-reference/route.md)
-- [`spec`](src/content/docs/api-reference/spec.md)
-- [`mountSpec`](src/content/docs/api-reference/mount-spec.md)
-- [Auth and scope](src/content/docs/api-reference/auth-and-scope.md)
-- [Surfaces & exports](src/content/docs/api-reference/surfaces-and-exports.md)
-- [Builtin errors](src/content/docs/builtin-errors.md)
+- [`route`](site/src/content/docs/api-reference/route.md)
+- [`spec`](site/src/content/docs/api-reference/spec.md)
+- [`mountSpec`](site/src/content/docs/api-reference/mount-spec.md)
+- [Auth and scope](site/src/content/docs/api-reference/auth-and-scope.md)
+- [Surfaces & exports](site/src/content/docs/api-reference/surfaces-and-exports.md)
+- [Builtin errors](site/src/content/docs/builtin-errors.md)
 
 ### Working with Coding Agents
 
-- [Skill & prompts](src/content/docs/coding-agents.md)
+- [Skill & prompts](site/src/content/docs/coding-agents.md)
 
 ### Server
 
-- [Authentication](src/content/docs/authentication.md)
-- [Request context](src/content/docs/request-context.md)
-- [Error handling](src/content/docs/error-handling.md)
-- [Observability](src/content/docs/observability.md)
-- [File uploads](src/content/docs/file-uploads.md)
-- [Outside Callspec](src/content/docs/outside-callspec.md)
+- [Authentication](site/src/content/docs/authentication.md)
+- [Request context](site/src/content/docs/request-context.md)
+- [Error handling](site/src/content/docs/error-handling.md)
+- [Observability](site/src/content/docs/observability.md)
+- [File uploads](site/src/content/docs/file-uploads.md)
+- [Outside Callspec](site/src/content/docs/outside-callspec.md)
 
 ### Client
 
-- [SDK generation](src/content/docs/sdk-generation.md)
-- [Client usage](src/content/docs/client-usage.md)
-- [Shared validation](src/content/docs/shared-validation.md)
+- [SDK generation](site/src/content/docs/sdk-generation.md)
+- [Client usage](site/src/content/docs/client-usage.md)
+- [Shared validation](site/src/content/docs/shared-validation.md)
 
 ### Docs UI
 
-- [Overview](src/content/docs/docs-ui.md)
-- [Branding](src/content/docs/docs-ui-branding.md)
-- [Hosting (CloudFront / Pages)](src/content/docs/hosting-cloudfront-pages.md)
+- [Overview](site/src/content/docs/docs-ui.md)
+- [Branding](site/src/content/docs/docs-ui-branding.md)
+- [Hosting (CloudFront / Pages)](site/src/content/docs/hosting-cloudfront-pages.md)
 
 ### MCP Server
 
-- [Overview](src/content/docs/mcp.md)
+- [Overview](site/src/content/docs/mcp.md)
 
 ### OpenAPI
 
-- [Overview](src/content/docs/openapi.md)
-- [Multi-language SDKs](src/content/docs/multi-language-sdks.md)
+- [Overview](site/src/content/docs/openapi.md)
+- [Multi-language SDKs](site/src/content/docs/multi-language-sdks.md)
 
 ### Project
 
-- [Development](src/content/docs/development.md)
+- [Development](site/src/content/docs/development.md)

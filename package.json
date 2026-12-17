@@ -17,7 +17,7 @@
   },
   "homepage": "https://callspec.logfox.ai",
   "directories": {
-    "doc": "src/content/docs"
+    "doc": "site/src/content/docs"
   },
   "license": "MIT",
   "author": "Marc H. Weiner <mhweiner234@gmail.com>",
@@ -62,13 +62,13 @@
     "lint:check": "eslint .",
     "deadcode:check": "knip",
     "pretest": "npm run build:server",
-    "test": "c8 kizu -f 'src/**/*.spec.ts' && c8 report -r text -r html",
+    "test": "c8 kizu -f 'src/**/*.spec.ts' && c8 --clean=false kizu -f 'site/src/**/*.spec.ts' && c8 report -r text -r html",
     "typecheck:routes": "tsc --noEmit -p tsconfig.typecheck.json",
     "serve:chirp-demo": "node scripts/serve-chirp-demo.cjs",
-    "astro:sync": "astro sync",
-    "dev": "node scripts/build-chirp-static-demo.cjs && oss-docs dev",
-    "astro:build": "node scripts/build-chirp-static-demo.cjs && astro build",
-    "validate": "npm run build && npm run lint && npm run deadcode:check && npm run typecheck:routes && npm test && npm run sync:fonts && npm run astro:build && node scripts/assert-chirp-static-demo.mjs && node scripts/assert-splash-page.mjs"
+    "astro:sync": "astro sync --root site",
+    "dev": "node site/scripts/build-chirp-static-demo.cjs && oss-docs dev",
+    "astro:build": "node site/scripts/build-chirp-static-demo.cjs && astro build --root site",
+    "validate": "npm run build && npm run lint && npm run deadcode:check && npm run typecheck:routes && npm test && npm run sync:fonts && npm run astro:build && node site/scripts/assert-chirp-static-demo.mjs && node site/scripts/assert-splash-page.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

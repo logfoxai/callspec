@@ -42,9 +42,9 @@ test('classifyExplorerChange: spec/brand bake only — UI is Vite HMR', (assert)
     assert.equal(classifyExplorerChange('src/demo/chirpDemoApi.ts'), 'server');
     assert.equal(classifyExplorerChange('src/emitCallspec.ts'), 'server');
     assert.equal(classifyExplorerChange('assets/chirp/birb-icon-square.svg'), 'bake');
-    assert.equal(classifyExplorerChange('assets/demo/index.html'), null);
+    assert.equal(classifyExplorerChange('site/assets/demo/index.html'), null);
     assert.equal(classifyExplorerChange('src/callspec-ui/ui/iconLabel.spec.ts'), null);
-    assert.equal(classifyExplorerChange('src/pages/index.astro'), null);
+    assert.equal(classifyExplorerChange('site/src/pages/index.astro'), null);
 
 });
 
@@ -76,10 +76,10 @@ test('explorerRebuildCommands runs only the needed steps', (assert) => {
 
     assert.equal(JSON.stringify(explorerRebuildCommands({server: true, bake: true})), JSON.stringify([
         ['npm', ['run', 'build:server']],
-        ['node', ['scripts/build-chirp-static-demo.cjs']],
+        ['node', ['site/scripts/build-chirp-static-demo.cjs']],
     ]));
     assert.equal(JSON.stringify(explorerRebuildCommands({server: false, bake: true})), JSON.stringify([
-        ['node', ['scripts/build-chirp-static-demo.cjs']],
+        ['node', ['site/scripts/build-chirp-static-demo.cjs']],
     ]));
     assert.equal(JSON.stringify(explorerRebuildCommands({server: false, bake: false})), JSON.stringify([]));
 

@@ -1,4 +1,4 @@
-> **Archived** — not linked from the docs site. Kept for reference. Current guide: [Multi-language SDKs](../../src/content/docs/multi-language-sdks.md).
+> **Archived** — not linked from the docs site. Kept for reference. Current guide: [Multi-language SDKs](../../site/src/content/docs/multi-language-sdks.md).
 
 # Callspec + Fern
 
