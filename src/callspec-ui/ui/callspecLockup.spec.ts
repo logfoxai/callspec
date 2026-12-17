@@ -15,8 +15,8 @@ test('renderCallspecLockup is the only lockup markup — docs + explorer', (asse
     const powered = readFileSync(path.join(root, 'src/callspec-ui/ui/poweredByFooter.ts'), 'utf8');
     const shell = readFileSync(path.join(root, 'scripts/build-ui.mjs'), 'utf8');
     const explorerCss = readFileSync(path.join(root, 'src/callspec-ui/ui/styles.css'), 'utf8');
-    const lockupLight = readFileSync(path.join(root, 'assets/callspec-lockup-light.svg'), 'utf8');
-    const lockupDark = readFileSync(path.join(root, 'assets/callspec-lockup-dark.svg'), 'utf8');
+    const lockupLight = readFileSync(path.join(root, 'site/assets/callspec-lockup-light.svg'), 'utf8');
+    const lockupDark = readFileSync(path.join(root, 'site/assets/callspec-lockup-dark.svg'), 'utf8');
 
     assert.equal(html.includes('class="cs-lockup"'), true);
     assert.equal(html.includes(CALLSPEC_ARROW_RIGHT_PATH), true);

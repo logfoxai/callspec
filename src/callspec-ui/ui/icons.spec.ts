@@ -16,8 +16,7 @@ test('explorer marks use the brand lockup tile, arrows, and wordmark', (assert) 
     assert.equal(config.includes('SiteTitle:'), false);
 
     for (const name of ['callspec-lockup-light.svg', 'callspec-lockup-dark.svg']) {
-        const lockup = readFileSync(path.join(root, 'assets', name), 'utf8');
-        assert.equal(readFileSync(path.join(root, 'site/assets', name), 'utf8'), lockup);
+        const lockup = readFileSync(path.join(root, 'site/assets', name), 'utf8');
         assert.equal(lockup.includes(arrows), true);
         assert.equal(lockup.includes(tile), true);
         const wordmarkGroup = lockup.slice(lockup.indexOf('<g transform="translate(41.348 34.500)"'));

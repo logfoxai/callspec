@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source srcset="assets/callspec-lockup-dark.svg" media="(prefers-color-scheme: dark)" />
-    <source srcset="assets/callspec-lockup-light.svg" media="(prefers-color-scheme: light)" />
-    <img src="assets/callspec-lockup-light.svg" height="56" alt="callspec" />
+    <source srcset="site/assets/callspec-lockup-dark.svg" media="(prefers-color-scheme: dark)" />
+    <source srcset="site/assets/callspec-lockup-light.svg" media="(prefers-color-scheme: light)" />
+    <img src="site/assets/callspec-lockup-light.svg" height="56" alt="callspec" />
   </picture>
   <h3 align="center">One TypeScript route → API server, MCP, SDK, docs, and OpenAPI spec.</h3>
   <p align="center">
