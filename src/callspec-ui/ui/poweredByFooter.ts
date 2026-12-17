@@ -2,7 +2,7 @@
 
 import {renderCallspecLockup} from './callspecLockup';
 
-const POWERED_BY_HREF = 'https://github.com/logfoxai/callspec';
+const POWERED_BY_HREF = 'https://callspec.logfox.ai';
 
 export function shouldShowPoweredByFooter(poweredBy: boolean | undefined): boolean {
 
@@ -29,6 +29,16 @@ export function parkPoweredByFooter(): void {
 
 }
 
+export function renderPoweredByLockup(): string {
+
+    return renderCallspecLockup({
+        href: POWERED_BY_HREF,
+        extraHtml: '<span class="sr-only">callspec</span>',
+        attrs: {target: '_blank', rel: 'noopener'},
+    });
+
+}
+
 function ensurePoweredByLockup(footer: HTMLElement): void {
 
     if (footer.querySelector('.cs-lockup')) return;
@@ -38,11 +48,7 @@ function ensurePoweredByLockup(footer: HTMLElement): void {
     label.className = 'footer-label';
     label.textContent = 'Powered by';
     footer.append(label);
-    footer.insertAdjacentHTML('beforeend', renderCallspecLockup({
-        href: POWERED_BY_HREF,
-        extraHtml: '<span class="sr-only">callspec</span>',
-        attrs: {target: '_blank', rel: 'noopener'},
-    }));
+    footer.insertAdjacentHTML('beforeend', renderPoweredByLockup());
 
 }
 
