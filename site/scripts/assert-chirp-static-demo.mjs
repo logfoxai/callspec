@@ -1,5 +1,5 @@
 /**
- * Ensure astro:build published the hosted Chirp explorer at docs-site/demo.
+ * Ensure astro:build published the hosted Chirp explorer at site/docs-site/demo.
  */
 import fs from 'node:fs';
 import path from 'node:path';

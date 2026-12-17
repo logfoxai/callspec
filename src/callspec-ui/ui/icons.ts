@@ -57,7 +57,7 @@ export function mcpIcon(): string {
 
 }
 
-/** Mark tile and arrow cutouts — same geometry as assets/callspec-lockup-*.svg (64×64 mark space). */
+/** Mark tile and arrow cutouts — same geometry as site/assets/callspec-lockup-*.svg (64×64 mark space). */
 export const CALLSPEC_TILE = {x: 4, y: 4, width: 56, height: 56, rx: 14} as const;
 export const CALLSPEC_ARROW_RIGHT_PATH = 'M16 24H46M38 16L46 24L38 32';
 export const CALLSPEC_ARROW_LEFT_PATH = 'M48 40H18M26 32L18 40L26 48';

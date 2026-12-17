@@ -5,7 +5,7 @@
 
 @import './docs-shared.css';
 
-/* Public /fonts/ — committed under assets/fonts (publicDir ./assets).
+/* Public /fonts/ — committed under site/assets/fonts (docs site publicDir).
  * Lib build: rewriteExplorerCss → assets/fonts?no-inline. */
 @font-face {
     font-family: 'Inter Variable';

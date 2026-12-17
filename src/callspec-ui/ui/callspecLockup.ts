@@ -48,7 +48,7 @@ export type CallspecLockupOptions = {
     attrs?: Record<string, string>
 };
 
-/** Mark + wordmark laid out like assets/callspec-lockup-*.svg, cropped to the tile height. */
+/** Mark + wordmark laid out like site/assets/callspec-lockup-*.svg, cropped to the tile height. */
 export function renderCallspecLockup(options: CallspecLockupOptions): string {
 
     const className = ['cs-lockup', options.className].filter(Boolean).join(' ');

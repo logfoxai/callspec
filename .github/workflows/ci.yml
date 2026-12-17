@@ -47,6 +47,9 @@ jobs:
       - name: Route typecheck
         run: npm run typecheck:routes
 
+      - name: Site typecheck
+        run: npm run typecheck:site
+
       - name: Build
         run: npm run build
 

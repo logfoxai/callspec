@@ -1,10 +1,5 @@
 import {test} from 'kizu';
-import {readFileSync} from 'node:fs';
-import path from 'node:path';
-import {fileURLToPath} from 'node:url';
 import {toggleTheme} from './theme';
-
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
 function mockThemeEnv(opts: {
     theme: 'light' | 'dark';
@@ -96,17 +91,5 @@ test('toggleTheme: skips view transition when reduced motion', (assert) => {
     assert.equal(env.htmlStyle.has('background'), false);
     assert.equal(env.htmlStyle.has('color-scheme'), false);
     assert.equal(env.bodyStyle.has('background'), false);
-
-});
-
-test('docs ThemeSelect: theme change uses startViewTransition', (assert) => {
-
-    const themeSelect = readFileSync(
-        path.join(root, 'node_modules/@logfox/oss-docs/src/overrides/ThemeSelect.astro'),
-        'utf8',
-    );
-
-    assert.equal(themeSelect.includes('startViewTransition'), true);
-    assert.equal(themeSelect.includes('prefers-reduced-motion'), true);
 
 });

@@ -10,13 +10,13 @@ test('explorer marks use the brand lockup tile, arrows, and wordmark', (assert) 
 
     const arrows = CALLSPEC_ARROW_RIGHT_PATH + CALLSPEC_ARROW_LEFT_PATH;
     const tile = '<rect x="4" y="4" width="56" height="56" rx="14"';
-    const config = readFileSync(path.join(root, 'astro.config.mjs'), 'utf8');
+    const config = readFileSync(path.join(root, 'site/astro.config.mjs'), 'utf8');
 
     assert.equal(config.includes("name: 'callspec'"), true);
     assert.equal(config.includes('SiteTitle:'), false);
 
     for (const name of ['callspec-lockup-light.svg', 'callspec-lockup-dark.svg']) {
-        const lockup = readFileSync(path.join(root, 'assets', name), 'utf8');
+        const lockup = readFileSync(path.join(root, 'site/assets', name), 'utf8');
         assert.equal(lockup.includes(arrows), true);
         assert.equal(lockup.includes(tile), true);
         const wordmarkGroup = lockup.slice(lockup.indexOf('<g transform="translate(41.348 34.500)"'));

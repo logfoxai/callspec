@@ -1,6 +1,7 @@
 {
   "include": [
-    "src/**/*.ts"
+    "src/**/*.ts",
+    "site/src/**/*.ts"
   ],
   "exclude": [
     "**/*.spec.ts",
@@ -8,7 +9,7 @@
     "src/callspec-ui/ui/main.ts",
     "src/demo/**",
     "src/typecheck/**",
-    "src/content.config.ts"
+    "site/src/content.config.ts"
   ],
   "reporter": [],
   "all": true,

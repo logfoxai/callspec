@@ -5,8 +5,8 @@ node_modules
 dist
 coverage
 *.tgz
-docs-site
-assets/demo
-.astro
+site/docs-site
+site/assets/demo
+site/.astro
 docs/.vitepress
 docs-simplification-opportunities.md
