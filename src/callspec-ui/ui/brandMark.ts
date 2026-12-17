@@ -26,11 +26,11 @@ function renderCustomBrandMark(
 
 function renderDefaultCallspecMark(wrapClass: string): string {
 
-    return `<span class="cs-lockup brand-mark-callspec ${wrapClass}" data-holes="overlay" aria-hidden="true">${renderCallspecLockupMarkOverlay()}</span>`;
+    return `<span class="cs-lockup brand-mark-callspec ${wrapClass}" aria-hidden="true">${renderCallspecLockupMarkOverlay()}</span>`;
 
 }
 
-/** Header / home mark: custom logo, or the Callspec hex. */
+/** Header / home mark: custom logo, or the Callspec mark. */
 export function renderBrandOrDefaultMark(
     branding: CallspecUiBranding | undefined,
     wrapClass: string,

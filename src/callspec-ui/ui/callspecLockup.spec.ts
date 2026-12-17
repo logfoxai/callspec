@@ -2,18 +2,14 @@ import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {test} from 'kizu';
-import {CALLSPEC_HEX_PATH} from './icons';
-import {renderCallspecLockup, renderCallspecLockupMark, renderCallspecLockupMarkOverlay} from './callspecLockup';
+import {CALLSPEC_ARROW_RIGHT_PATH, CALLSPEC_WORDMARK_PATH} from './icons';
+import {renderCallspecLockup, renderCallspecLockupMarkOverlay} from './callspecLockup';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
 test('renderCallspecLockup is the only lockup markup — docs + explorer', (assert) => {
 
-    const html = renderCallspecLockup({
-        href: '/',
-        maskId: 'cs-eq-mask-test',
-    });
-    const mark = renderCallspecLockupMark('cs-eq-mask-test');
+    const html = renderCallspecLockup({href: '/'});
     const config = readFileSync(path.join(root, 'astro.config.mjs'), 'utf8');
     const chrome = readFileSync(path.join(root, 'src/callspec-ui/ui/docsChrome.ts'), 'utf8');
     const powered = readFileSync(path.join(root, 'src/callspec-ui/ui/poweredByFooter.ts'), 'utf8');
@@ -23,17 +19,9 @@ test('renderCallspecLockup is the only lockup markup — docs + explorer', (asse
     const lockupDark = readFileSync(path.join(root, 'assets/callspec-lockup-dark.svg'), 'utf8');
 
     assert.equal(html.includes('class="cs-lockup"'), true);
-    assert.equal(html.includes(CALLSPEC_HEX_PATH), true);
-    assert.equal(html.includes('id="cs-eq-mask-test"'), true);
-    assert.equal(html.includes('cs-lockup__word'), true);
-    assert.equal(html.includes(mark), true);
-
-    const overlayHtml = renderCallspecLockup({
-        href: '/',
-        maskId: 'cs-eq-mask-overlay',
-        holes: 'overlay',
-    });
-    assert.equal(overlayHtml.includes('data-holes="overlay"'), true);
+    assert.equal(html.includes(CALLSPEC_ARROW_RIGHT_PATH), true);
+    assert.equal(html.includes(`d="${CALLSPEC_WORDMARK_PATH}"`), true);
+    assert.equal(html.includes('mask='), false);
 
     assert.equal(lockupLight.length > 0, true);
     assert.equal(lockupDark.length > 0, true);
@@ -65,10 +53,9 @@ test('explorer lockup marks do not use #mask — <base href="/demo/"> breaks url
     const powered = readFileSync(path.join(root, 'src/callspec-ui/ui/poweredByFooter.ts'), 'utf8');
 
     assert.equal(overlay.includes('mask='), false);
-    assert.equal(overlay.includes('cs-eq--top'), true);
-    assert.equal(overlay.includes(CALLSPEC_HEX_PATH), true);
+    assert.equal(overlay.includes(CALLSPEC_ARROW_RIGHT_PATH), true);
     assert.equal(chrome.includes('renderCallspecLockupMarkOverlay'), true);
     assert.equal(chrome.includes('renderCallspecLockupMark('), false);
-    assert.equal(powered.includes("holes: 'overlay'"), true);
+    assert.equal(powered.includes('renderCallspecLockup('), true);
 
 });
