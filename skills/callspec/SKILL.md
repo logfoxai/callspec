@@ -23,6 +23,38 @@ Docs: [README](https://raw.githubusercontent.com/logfoxai/callspec/main/README.m
 9. Prefer generated **`ApiClient`** over raw `CallspecClient`.
 10. Follow [Server layout](https://raw.githubusercontent.com/logfoxai/callspec/main/site/src/content/docs/server-layout.md) and keep `handler` inline on `route()` calls.
 
+## Validation and domain errors
+
+Put input checks in the route's Runtyp predicate. Callspec automatically returns `VALIDATION_ERROR` with field messages before the handler runs. Don't add a parallel `INVALID_INPUT` code for those checks or call `err.VALIDATION_ERROR()` in the handler. For failures that depend on stored state, return a handler builtin such as `err.NOT_FOUND()` when it fits. Use `defineErrors` for distinct domain outcomes such as an order that has already shipped. See [Builtin errors](https://raw.githubusercontent.com/logfoxai/callspec/main/site/src/content/docs/builtin-errors.md).
+
+## Schema style
+
+- Leave a blank line after imports. Put each schema property on its own line, including nested objects and inline route inputs and outputs.
+- Write primitive validators directly on the field. For example, use `p.number()` for a required number and `p.optional(p.number())` for an optional one. Avoid aliases such as `n`, `number`, or `optionalNumber` that force readers to look up the field's type or whether it can be omitted.
+- Share validators that express a domain rule or a reusable object shape. Apply `p.optional(...)` where the field is declared so each use can choose whether to require it. Omission and explicit `null` are different cases.
+
+```ts
+import {predicates as p} from 'runtyp';
+
+const quantity = p.number({
+    range: {
+        min: 1,
+        max: 100,
+    },
+});
+
+export const orderItem = p.object({
+    productId: p.string(),
+    quantity,
+    giftMessage: p.optional(p.string()),
+    discountPercent: p.optional(p.number()),
+});
+
+export const updateItem = p.object({
+    quantity: p.optional(quantity),
+});
+```
+
 ## Consumer apps
 
 The generated file is the SDK. Import `ApiClient`, route types, and `schemas` from it directly.
