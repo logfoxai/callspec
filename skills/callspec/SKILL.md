@@ -23,40 +23,12 @@ Docs: [README](https://raw.githubusercontent.com/logfoxai/callspec/main/README.m
 9. Prefer generated **`ApiClient`** over raw `CallspecClient`.
 10. Follow [Server layout](https://raw.githubusercontent.com/logfoxai/callspec/main/site/src/content/docs/server-layout.md) and keep `handler` inline on `route()` calls.
 
-## Anti-patterns to avoid
+## Contract anti-patterns
 
-- **Validating input inside the handler.** Put every input-only check in the route's Runtyp contract, including cross-field rules. When a standard predicate isn't enough, use `p.chain(...)` with the structural predicate first and a typed `p.custom(...)` check after it. Callspec returns `VALIDATION_ERROR` before the handler runs. Test the predicate and verify invalid requests cause no side effects.
-- **Adding a generic `INVALID_INPUT` error.** Don't duplicate framework validation or call `err.VALIDATION_ERROR()`. If a check requires stored state or an external response, or expressing it as a predicate would be impractical, return a [handler builtin](https://raw.githubusercontent.com/logfoxai/callspec/main/site/src/content/docs/builtin-errors.md) when one fits.
-- **Using `BUSY` or `UPSTREAM_ERROR` for unrelated failures.** Use `err.SERVICE_UNAVAILABLE()` for an unavailable dependency. Let unexpected exceptions reach Callspec so it returns `INTERNAL_ERROR` without exposing diagnostics. If the client needs to distinguish an operation already in progress, name that operation in the code, for example `EXPORT_ALREADY_RUNNING`.
-- **Sharing a catch-all error registry.** For a distinct outcome that needs a custom code, define it with `defineErrors` at the top of the affected route file, pass that handle to `route({errors, ...})`, and return the specific failure from the handler. For example, use `ORDER_ALREADY_SHIPPED` for a cancellation conflict. Keep it out of a shared `errors.ts` and off unrelated routes.
-
-## Schema style
-
-- Leave a blank line after imports. Put each schema property on its own line, including nested objects and inline route inputs and outputs.
-- Write primitive validators directly on the field. For example, use `p.number()` for a required number and `p.optional(p.number())` for an optional one. Avoid aliases such as `n`, `number`, or `optionalNumber` that force readers to look up the field's type or whether it can be omitted.
-- Share validators that express a domain rule or a reusable object shape. Apply `p.optional(...)` where the field is declared so each use can choose whether to require it. Omission and explicit `null` are different cases.
-
-```ts
-import {predicates as p} from 'runtyp';
-
-const quantity = p.number({
-    range: {
-        min: 1,
-        max: 100,
-    },
-});
-
-export const orderItem = p.object({
-    productId: p.string(),
-    quantity,
-    giftMessage: p.optional(p.string()),
-    discountPercent: p.optional(p.number()),
-});
-
-export const updateItem = p.object({
-    quantity: p.optional(quantity),
-});
-```
+- **Hiding field requirements behind aliases.** With `const number = p.optional(p.number())`, a field declared as `price: number` looks required even though it can be omitted. Even `optionalNumber` adds indirection without a domain rule. Write `price: p.optional(p.number())` directly. Share meaningful constraints such as `quantity` and apply `p.optional(quantity)` only where omission is allowed.
+- **Checking input inside the handler.** Put input-only rules, including cross-field checks, in the Runtyp contract. For custom checks, use `p.chain(...)` with a structural predicate followed by a typed `p.custom(...)`. Test that invalid requests never reach the handler.
+- **Duplicating framework errors.** Callspec emits `VALIDATION_ERROR` for failed input predicates. Don't declare `INVALID_INPUT` or call `err.VALIDATION_ERROR()`. Use [handler builtins](https://raw.githubusercontent.com/logfoxai/callspec/main/site/src/content/docs/builtin-errors.md) where they fit, such as `err.SERVICE_UNAVAILABLE()` for an unavailable dependency. Let Callspec turn unexpected exceptions into `INTERNAL_ERROR`.
+- **Sharing catch-all errors across routes.** Codes like `BUSY` and `UPSTREAM_ERROR` hide what happened and how the caller can respond. If a check needs stored state or an external response, or a predicate would be impractical, use a builtin first. When the client needs to distinguish a specific outcome, define it with `defineErrors` at the top of that route file, pass the handle to `route({errors, ...})`, and return the failure from the handler. For example, keep `EXPORT_ALREADY_RUNNING` on the export route and out of a shared `errors.ts`.
 
 ## Consumer apps
 
