@@ -23,9 +23,11 @@ Docs: [README](https://raw.githubusercontent.com/logfoxai/callspec/main/README.m
 9. Prefer generated **`ApiClient`** over raw `CallspecClient`.
 10. Follow [Server layout](https://raw.githubusercontent.com/logfoxai/callspec/main/site/src/content/docs/server-layout.md) and keep `handler` inline on `route()` calls.
 
-## Validation and domain errors
+## Anti-patterns to avoid
 
-Put input checks in the route's Runtyp predicate. Callspec automatically returns `VALIDATION_ERROR` with field messages before the handler runs. Don't add a parallel `INVALID_INPUT` code for those checks or call `err.VALIDATION_ERROR()` in the handler. For failures that depend on stored state, return a handler builtin such as `err.NOT_FOUND()` when it fits. Use `defineErrors` for distinct domain outcomes such as an order that has already shipped. See [Builtin errors](https://raw.githubusercontent.com/logfoxai/callspec/main/site/src/content/docs/builtin-errors.md).
+- **Validating input inside the handler.** Put every input-only check in the route's Runtyp contract, including cross-field rules. When a standard predicate isn't enough, use `p.chain(...)` with the structural predicate first and a typed `p.custom(...)` check after it. Callspec returns `VALIDATION_ERROR` before the handler runs. Test the predicate and verify invalid requests cause no side effects.
+- **Adding a generic `INVALID_INPUT` error.** Don't duplicate framework validation or call `err.VALIDATION_ERROR()`. If a check requires stored state or an external response, or expressing it as a predicate would be impractical, return a [handler builtin](https://raw.githubusercontent.com/logfoxai/callspec/main/site/src/content/docs/builtin-errors.md) when one fits.
+- **Sharing a catch-all error registry.** For a distinct outcome that needs a custom code, define it with `defineErrors` at the top of the affected route file, pass that handle to `route({errors, ...})`, and return the specific failure from the handler. For example, use `ORDER_ALREADY_SHIPPED` for a cancellation conflict. Keep it out of a shared `errors.ts` and off unrelated routes.
 
 ## Schema style
 
