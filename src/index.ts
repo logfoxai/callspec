@@ -1,4 +1,5 @@
 export {route} from './route';
+export {executeRoute} from './executeRoute';
 export type {RouteContractInput} from './route';
 export {spec} from './defineSpec';
 export type {Callspec} from './defineSpec';

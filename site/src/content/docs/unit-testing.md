@@ -94,3 +94,15 @@ npx kizu -f 'src/**/*.spec.ts'
 ```
 
 Add [kizu](https://github.com/mhweiner/kizu) to devDependencies and wire a `"test"` script in your app &mdash; callspec itself uses `c8 kizu -f 'src/**/*.spec.ts'` for coverage.
+
+## Test the wire format
+
+Use `executeRoute` when the input came from JSON. It runs the same input decoding, validation, handler and response serialization as HTTP and MCP.
+
+```typescript
+import {executeRoute} from 'callspec';
+
+const result = await executeRoute(getProductById, {id: 'sku-1'}, undefined);
+```
+
+Pass an already authenticated context as the third argument. This function has no HTTP request and never calls `authenticate`. A bearer route without context throws `CallspecUnauthorizedError`. Invalid input throws `CallspecValidationError`. A failure returned by the handler stays a `RouteFailure`. Success is the serialized value, so the return type is `Promise<unknown>`.

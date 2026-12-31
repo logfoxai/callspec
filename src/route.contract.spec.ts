@@ -2,7 +2,7 @@ import {test} from 'kizu';
 import {predicates as p} from 'runtyp';
 import {defineErrors, err} from './defineErrors';
 import {route} from './route';
-import {executeRoute} from './executeRoute';
+import {executeRoute} from './index';
 
 test('route wires handler for spec', async (assert) => {
 
